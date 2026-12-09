@@ -275,8 +275,8 @@
           </div>
         </div>
 
-        <!-- 右侧 Dr.Evers 爱肤师冬季雪花DE圆形Logo -->
-        <div class="flex items-center gap-1.5 flex-shrink-0">
+        <!-- 右侧 Dr.Evers 爱肤师冬季雪花DE圆形Logo（连续点击5次可触发运营测试重置） -->
+        <div onclick="handleAdminSecretReset()" class="flex items-center gap-1.5 flex-shrink-0 cursor-pointer select-none" title="Dr.Evers 爱肤师">
           <!-- 手绘质感 DE 雪花圆徽章 SVG -->
           <svg class="w-8 h-8 drop-shadow" viewBox="0 0 80 80">
             <circle cx="40" cy="40" r="37" fill="#0E6E6B" stroke="#F8F1E1" stroke-width="3.5"/>
@@ -648,13 +648,16 @@
                   <text x="31" y="61" font-size="8" font-weight="bold" fill="#0E6E6B" transform="rotate(22 31 61)">Dr.Evers</text>
                 </svg>
               </div>
-              <div id="blindbox-result-badge" class="hidden bg-[#FFF4E2] border border-[#E5BA73] rounded-md px-1.5 py-0.5 text-[10px] font-bold text-[#8A5A19] mb-1">
-                已解锁专属盲盒
+              <!-- 中奖后在手账主画面永久展示的专属礼券贴纸 -->
+              <div id="blindbox-result-badge" class="hidden w-full bg-[#FFF7E6] border border-[#E5BA73] rounded-md px-1.5 py-1 text-center mb-1 shadow-2xs">
+                <div id="badge-rank-line" class="text-[9px] font-bold text-[#8A5A19] leading-tight">已锁定 · 一等奖</div>
+                <div id="badge-prize-name" class="text-[11px] font-black text-[#0E6E6B] leading-tight mt-0.5">丽珠兰 1cc</div>
+                <div id="badge-code-line" class="text-[8px] font-mono text-[#5C7573] mt-0.5">NO.DE2026-8888</div>
               </div>
             </div>
 
             <button type="button" id="btn-draw-blindbox" onclick="handleDrawBlindBox()" class="w-full py-1.5 px-1.5 rounded-lg bg-[#FCE7C8] border border-[#263231] text-[#263231] font-bold text-[11px] leading-tight shadow-2xs active:scale-95 transition">
-              🎁 点击抽取变美盲盒 &gt;
+              🎁 集齐5枚碎片解锁 &gt;
             </button>
           </div>
 
@@ -714,36 +717,39 @@
       </button>
     </div>
 
-    <!-- ================= 弹窗1：爱肤师专属变美盲盒开箱结果 ================= -->
+    <!-- ================= 弹窗1：爱肤师专属变美盲盒开箱结果（每账号限抽一次凭证） ================= -->
     <div id="blindbox-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
       <div class="y2k-window max-w-[350px] w-full bg-[#FDFBF7] overflow-hidden">
         <div class="y2k-titlebar !bg-[#0E6E6B] !text-white">
-          <span class="text-xs font-bold">🎁 Dr.Evers 爱肤师 · 专属变美盲盒</span>
+          <span class="text-xs font-bold">🎁 Dr.Evers 爱肤师 · 专属变美盲盒凭证</span>
           <button type="button" onclick="closeModal('blindbox-modal')" class="w-6 h-6 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
         </div>
         <div class="p-4 text-center cream-canvas">
-          <div id="prize-emoji" class="text-5xl mb-2">✨</div>
-          <span class="inline-block bg-[#DCE8E5] text-[#0E6E6B] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">
-            2027 专属肌肤守护签
+          <div id="prize-emoji" class="text-5xl mb-1.5">✨</div>
+          <span id="prize-rank-tag" class="inline-block bg-[#FCE7C8] border border-[#E5BA73] text-[#8A5A19] text-[11px] font-bold px-3 py-0.5 rounded-full mb-1">
+            五等奖 · 人人有份礼遇
           </span>
-          <h3 id="prize-title" class="font-art text-2xl text-[#263231] mt-1">水光透亮守护盲盒</h3>
+          <h3 id="prize-title" class="font-art text-2xl text-[#263231] mt-1">舒缓镇静面膜 1片</h3>
           <p id="prize-desc" class="text-xs text-[#4A6361] leading-relaxed mt-2 bg-white/90 p-2.5 rounded-lg border border-[#B8CCC8]">
-            致努力发光的你：新的一年告别暗沉与熬夜疲惫，Dr.Evers 爱肤师为你定制水润透亮肌能量，愿你素颜也自带高光！
+            致努力发光的你：每一次认真护肤都是对自己的温柔偏爱，2027 愿你的肌肤水润透亮！
           </p>
 
-          <!-- 专属爱肤师福利卡券占位 -->
-          <div class="mt-3 bg-[#FFF5E8] border-2 border-dashed border-[#E5BA73] rounded-xl p-2.5">
-            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师粉丝专属礼遇</div>
-            <div id="prize-perk" class="text-sm font-bold text-[#0E6E6B] mt-0.5">2027 焕亮水光肌体验礼包 1 份</div>
-            <div class="text-[10px] text-[#7A6A53] mt-0.5">凭手账截图联系您的专属爱肤师核销</div>
+          <!-- 唯一防伪核销卡券 -->
+          <div id="prize-voucher-box" class="mt-3 bg-[#FFF8EB] border-2 border-dashed border-[#E5BA73] rounded-xl p-2.5 relative">
+            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师官方兑奖凭证（限领1次）</div>
+            <div id="prize-perk" class="text-sm font-black text-[#0E6E6B] mt-0.5">舒缓镇静面膜 1片</div>
+            <div class="mt-1.5 inline-block bg-white border border-[#D4BC94] rounded-md px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#263231]">
+              核销码：<span id="prize-verify-code" class="text-[#E57F63]">DE2026-0000</span>
+            </div>
+            <div id="prize-draw-time" class="text-[9px] text-[#7A6A53] mt-1">已绑定当前微信设备 · 凭手账长图联系专属爱肤师核销</div>
           </div>
 
           <div class="mt-4 flex gap-2">
-            <button type="button" onclick="redrawBlindBox()" class="flex-1 py-2 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
-              🔄 再抽一次
+            <button type="button" onclick="closeModal('blindbox-modal')" class="flex-1 py-2 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
+              返回手账页面
             </button>
-            <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.4] py-2 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
-              贴入手账并生成长图 ✨
+            <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.5] py-2 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
+              生成带核销码的手账长图 ✨
             </button>
           </div>
         </div>
@@ -790,7 +796,72 @@
   </div>
 
   <script>
-    // ================= 1. 初始化 Q3 拍立得默认温馨插画（纯内联SVG防跨域） =================
+    // =========================================================================
+    // 【运营后台配置区】Dr.Evers 爱肤师盲盒奖项与阶梯概率权重（总和建议为 100）
+    // 修改 weight 数值即可实时调整中奖概率，系统保证 100% 必中其一
+    // =========================================================================
+    const PRIZE_CONFIG = [
+      {
+        id: 'prize_1',
+        rank: '一等奖',
+        tierTag: 'SSR 传说锦鲤 · 1% 极罕概率',
+        name: '丽珠兰 1cc',
+        weight: 1, // 1% 概率（最难中）
+        emoji: '👑',
+        badgeBg: '#FFF3D1',
+        badgeBorder: '#D49B2A',
+        desc: '欧气爆棚！你是万里挑一的年度超级锦鲤！2027 年 Dr.Evers 爱肤师为你送上高阶水光修护能量，素颜也自带清透高光！'
+      },
+      {
+        id: 'prize_2',
+        rank: '二等奖',
+        tierTag: 'SR 闪耀惊喜 · 4% 稀有概率',
+        name: '韩国产除皱针',
+        weight: 4, // 4% 概率（第二难中）
+        emoji: '💎',
+        badgeBg: '#FFEAE3',
+        badgeBorder: '#E57F63',
+        desc: '太幸运啦！告别表情纹与疲惫感，2027 年把笑容留给快乐，把精致与紧致交给 Dr.Evers 爱肤师！'
+      },
+      {
+        id: 'prize_3',
+        rank: '三等奖',
+        tierTag: 'R 元气焕肤 · 15% 概率',
+        name: '小气泡深层清洁',
+        weight: 15, // 15% 概率
+        emoji: '🫧',
+        badgeBg: '#E3F3F0',
+        badgeBorder: '#0E6E6B',
+        desc: '清走 2026 的毛孔负担与灰尘，让每一个毛孔大口呼吸，2027 年清清爽爽开启发光每一天！'
+      },
+      {
+        id: 'prize_4',
+        rank: '四等奖',
+        tierTag: 'N+ 宠粉礼遇 · 30% 概率',
+        name: '局部紧致针',
+        weight: 30, // 30% 概率
+        emoji: '🌷',
+        badgeBg: '#EBF5F2',
+        badgeBorder: '#6BA89E',
+        desc: '细节处的精致最动人！Dr.Evers 爱肤师陪你稳稳拿捏清晰轮廓线，2027 每一面都上镜！'
+      },
+      {
+        id: 'prize_5',
+        rank: '五等奖',
+        tierTag: 'N 暖心守护 · 人人有份',
+        name: '舒缓镇静面膜 1片',
+        weight: 50, // 50% 概率（保底必中）
+        emoji: '🧴',
+        badgeBg: '#FDF6E9',
+        badgeBorder: '#D4BC94',
+        desc: '致认真生活的你：熬夜或换季后记得敷一片舒缓面膜，2027 记得把更多的爱留给自己~'
+      }
+    ];
+
+    // 本地防刷存储 Key（支持 localStorage + Cookie 双重锁定）
+    const STORAGE_KEY_RECORD = 'DREVERS_2026_BLINDBOX_LOCKED_V1';
+
+    // ================= 1. 初始化 Q3 拍立得默认温馨插画 & 检查历史中奖记录 =================
     function buildPolaroidDefaultSVG() {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
@@ -813,6 +884,12 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('q3-polaroid-img').src = buildPolaroidDefaultSVG();
+      // 页面加载时立即检测该账号/设备是否已经抽过盲盒
+      const savedRecord = getSavedDrawRecord();
+      if (savedRecord) {
+        applyLockedPrizeToUI(savedRecord);
+      }
+      updateProgress();
     });
 
     // ================= 2. 答题状态管理与记忆碎片点亮逻辑 =================
@@ -898,6 +975,16 @@
 
       const blindboxGraphic = document.getElementById('blindbox-graphic');
       const drawBtn = document.getElementById('btn-draw-blindbox');
+      const savedRecord = getSavedDrawRecord();
+
+      // 如果该账号已经抽过奖，按钮永久锁定为查看凭证状态
+      if (savedRecord) {
+        blindboxGraphic.classList.remove('blindbox-ready');
+        drawBtn.classList.remove('bg-[#FCE7C8]', 'bg-[#F39B82]', 'text-white');
+        drawBtn.classList.add('bg-[#0E6E6B]', 'text-white');
+        drawBtn.innerText = '🎟️ 查看我的中奖凭证 >';
+        return;
+      }
 
       if (count === 5) {
         blindboxGraphic.classList.add('blindbox-ready');
@@ -914,66 +1001,64 @@
 
     // ================= 3. Q3 拍立得上传本地照片 =================
     function handlePolaroidUpload(event) {
-      const file = event.target.files && event.target.files[0];
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         document.getElementById('q3-polaroid-img').src = e.target.result;
         if (!answers[3]) {
-          answers[3] = '定格了2026最珍贵的瞬间';
+          answers[3] = '定格2026独家高光瞬间';
           unlockFragment(3);
-        } else {
-          showToast('照片已贴入拍立得相框 📷');
         }
+        showToast('📷 你的专属2026瞬间已贴入拍立得！');
       };
       reader.readAsDataURL(file);
     }
 
-    // ================= 4. Q5 磁带旋转与 Web Audio 轻音乐和弦提示 =================
+    // ================= 4. Q5 磁带旋转 + Web Audio API 治愈和弦音效 =================
     let audioCtx = null;
-    function playChimeMelody(trackIndex) {
+    function playGentleChord(presetIndex) {
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContext();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
         const chords = [
-          [523.25, 659.25, 783.99, 1046.50], // 欢快 C 大调
-          [440.00, 523.25, 659.25, 783.99],  // 治愈 Am7
-          [392.00, 493.88, 587.33, 739.99]   // 深夜 Gmaj7
+          [261.63, 329.63, 392.00, 493.88], // 欢快 Cmaj7
+          [293.66, 349.23, 440.00, 523.25], // 治愈 Dm7
+          [220.00, 261.63, 329.63, 392.00]  // 深夜 Am7
         ];
-        const notes = chords[trackIndex] || chords[0];
+        const notes = chords[presetIndex] || chords[0];
         const now = audioCtx.currentTime;
 
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.14 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
-
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + idx * 0.12 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.9);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.6);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.95);
         });
       } catch (e) {
         // 忽略静音模式限制
       }
     }
 
-    function selectBGM(label, trackIdx, btnEl) {
+    function selectBGM(label, presetIndex, btnEl) {
       answerQuestion(5, label, btnEl);
       document.getElementById('cassette-reel-left').classList.add('reel-spinning');
       document.getElementById('cassette-reel-right').classList.add('reel-spinning');
-      document.getElementById('bgm-status-label').innerText = '播放中 ♪';
-      playChimeMelody(trackIdx);
+      document.getElementById('bgm-status-label').innerText = 'PLAYING ♪';
+      playGentleChord(presetIndex);
     }
 
-    // ================= 5. 一键体验（快速填满5道题） =================
+    // ================= 5. 一键体验快捷答题 =================
     function quickFillAll() {
       const q1Btn = document.querySelectorAll('.q1-opt')[2];
       const q2Btn = document.querySelectorAll('.q2-opt')[2];
@@ -982,49 +1067,122 @@
       const q5Btn = document.querySelectorAll('.q5-opt')[1];
 
       answerQuestion(1, '努力爱自己奖', q1Btn);
-      answerQuestion(2, '“没关系，我已经做得超级棒了”', q2Btn);
+      answerQuestion(2, '“开心最重要，爱自己”', q2Btn);
       answerQuestion(3, '皮肤透亮素颜发光的早晨', q3Btn);
       answerQuestion(4, '“谢谢你终于舍得敷面膜了！”', q4Btn);
       selectBGM('温柔治愈单曲循环', 1, q5Btn);
 
-      showToast('🎉 已为你点亮全部5枚记忆碎片，快去抽盲盒吧！');
+      showToast('🎉 5枚记忆碎片已全部集齐！快去抽盲盒吧~');
     }
 
-    // ================= 6. 抽取 Dr.Evers 爱肤师变美盲盒 =================
-    const blindBoxPrizes = [
-      {
-        emoji: '💧',
-        title: '水光透亮守护盲盒',
-        desc: '致努力发光的你：新的一年告别干燥与疲惫，Dr.Evers 爱肤师为你注入满满水光能量，愿你素颜也自带清透高光！',
-        perk: '2027 深度水光沁润护理体验礼 1 份'
-      },
-      {
-        emoji: '🌙',
-        title: '熬夜急救修护盲盒',
-        desc: '致偶尔晚睡的你：即使偶尔熬夜追梦，也有 Dr.Evers 爱肤师替你兜底修护！愿2027年你的肌肤永远元气在线。',
-        perk: '2027 熬夜肌焕活修护能量礼 1 份'
-      },
-      {
-        emoji: '🌷',
-        title: '胶原满满元气盲盒',
-        desc: '致热爱生活的你：把每一次微笑都定格成最好的状态，Dr.Evers 爱肤师陪你守住满满少女胶原感！',
-        perk: '2027 胶原紧致宠肤定制礼遇 1 份'
-      },
-      {
-        emoji: '✨',
-        title: '松弛感发光肌盲盒',
-        desc: '致温柔坚定的你：2027不必事事满分，放松心情、好好爱自己，好状态自然会如期而至~',
-        perk: '2027 爱肤师一对一肌肤定制方案 + 惊喜礼'
+    // ================= 6. 加权随机抽奖 & 每账号限抽一次双重锁定系统 =================
+
+    /**
+     * 按 PRIZE_CONFIG 权重进行加权随机抽取（保证 100% 必中）
+     */
+    function rollWeightedPrize() {
+      const totalWeight = PRIZE_CONFIG.reduce((sum, item) => sum + Number(item.weight || 0), 0);
+      let randomPoint = Math.random() * totalWeight;
+      for (const item of PRIZE_CONFIG) {
+        if (randomPoint < item.weight) {
+          return item;
+        }
+        randomPoint -= item.weight;
       }
-    ];
+      // 兜底返回五等奖
+      return PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
+    }
 
-    let currentPrize = null;
+    /**
+     * 生成唯一防伪核销码（格式：DE2026-XXXX）
+     */
+    function generateVerifyCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let suffix = '';
+      for (let i = 0; i < 6; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `DE2026-${suffix}`;
+    }
 
+    /**
+     * 双重持久化写入（localStorage + Cookie），防止刷新或清理单一缓存重复抽奖
+     * 注：若后续接入微信服务号网页授权（OAuth2.0），可在此处同步传入 openid 请求后端校验接口
+     */
+    function saveDrawRecord(record) {
+      const serialized = JSON.stringify(record);
+      try {
+        localStorage.setItem(STORAGE_KEY_RECORD, serialized);
+      } catch (e) {}
+      try {
+        const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = `${STORAGE_KEY_RECORD}=${encodeURIComponent(serialized)}; expires=${expires}; path=/; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    /**
+     * 读取当前账号/设备的中奖锁定记录
+     */
+    function getSavedDrawRecord() {
+      try {
+        const lsData = localStorage.getItem(STORAGE_KEY_RECORD);
+        if (lsData) return JSON.parse(lsData);
+      } catch (e) {}
+
+      try {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY_RECORD + '=([^;]*)'));
+        if (match && match[1]) {
+          return JSON.parse(decodeURIComponent(match[1]));
+        }
+      } catch (e) {}
+
+      return null;
+    }
+
+    /**
+     * 将中奖信息同步渲染到弹窗与手账主页面盲盒区域
+     */
+    function applyLockedPrizeToUI(record) {
+      const prizeMeta = PRIZE_CONFIG.find(p => p.id === record.prizeId) || PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
+
+      // 1. 填充弹窗信息
+      document.getElementById('prize-emoji').innerText = prizeMeta.emoji;
+      document.getElementById('prize-rank-tag').innerText = `${prizeMeta.rank} · ${prizeMeta.tierTag}`;
+      document.getElementById('prize-title').innerText = prizeMeta.name;
+      document.getElementById('prize-desc').innerText = prizeMeta.desc;
+      document.getElementById('prize-perk').innerText = `${prizeMeta.rank}：${prizeMeta.name}`;
+      document.getElementById('prize-verify-code').innerText = record.verifyCode;
+      document.getElementById('prize-draw-time').innerText = `抽中时间：${record.drawnAt} · 每人限抽1次`;
+
+      // 2. 同步印在手账主画面右下角盲盒卡片上（生成的长图也会包含此凭证）
+      const badge = document.getElementById('blindbox-result-badge');
+      badge.style.backgroundColor = prizeMeta.badgeBg;
+      badge.style.borderColor = prizeMeta.badgeBorder;
+      document.getElementById('badge-rank-line').innerText = `已锁定 · ${prizeMeta.rank}`;
+      document.getElementById('badge-prize-name').innerText = `${prizeMeta.emoji} ${prizeMeta.name}`;
+      document.getElementById('badge-code-line').innerText = `NO.${record.verifyCode}`;
+      badge.classList.remove('hidden');
+
+      updateProgress();
+    }
+
+    /**
+     * 点击盲盒按钮主入口（严格执行每账号限抽1次）
+     */
     function handleDrawBlindBox() {
+      // 优先检查是否已经抽过奖：若已抽过，直接展示已锁定的中奖凭证，绝不重新随机
+      const existingRecord = getSavedDrawRecord();
+      if (existingRecord) {
+        applyLockedPrizeToUI(existingRecord);
+        openModal('blindbox-modal');
+        showToast('每人限抽1次，已为你打开专属中奖凭证 🎟️');
+        return;
+      }
+
+      // 校验是否集齐 5 枚记忆碎片
       const count = Object.values(answers).filter(Boolean).length;
       if (count < 5) {
         showToast(`还差 ${5 - count} 道灵魂拷问未回答哦，集齐碎片即可开盒~`);
-        // 滚动到第一个未回答的问题
         for (let i = 1; i <= 5; i++) {
           if (!answers[i]) {
             document.getElementById(`card-q${i}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1034,27 +1192,45 @@
         return;
       }
 
-      redrawBlindBox();
+      // 执行唯一一次加权抽奖并立即持久化锁死
+      const wonPrize = rollWeightedPrize();
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newRecord = {
+        prizeId: wonPrize.id,
+        rank: wonPrize.rank,
+        name: wonPrize.name,
+        verifyCode: generateVerifyCode(),
+        drawnAt: timeStr
+      };
+
+      saveDrawRecord(newRecord);
+      applyLockedPrizeToUI(newRecord);
       openModal('blindbox-modal');
     }
 
-    function redrawBlindBox() {
-      const randomIdx = Math.floor(Math.random() * blindBoxPrizes.length);
-      currentPrize = blindBoxPrizes[randomIdx];
-      document.getElementById('prize-emoji').innerText = currentPrize.emoji;
-      document.getElementById('prize-title').innerText = currentPrize.title;
-      document.getElementById('prize-desc').innerText = currentPrize.desc;
-      document.getElementById('prize-perk').innerText = currentPrize.perk;
-    }
-
     function confirmBlindBoxToScrapbook() {
-      if (currentPrize) {
-        const badge = document.getElementById('blindbox-result-badge');
-        badge.innerText = `${currentPrize.emoji} ${currentPrize.title}`;
-        badge.classList.remove('hidden');
-      }
       closeModal('blindbox-modal');
       generateScrapbookPoster();
+    }
+
+    // 隐蔽的运营测试重置暗门（连续点击右上角 Dr.Evers 圆形徽章 5 次可清除本地抽奖锁定）
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+    function handleAdminSecretReset() {
+      adminTapCount++;
+      clearTimeout(adminTapTimer);
+      adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1800);
+
+      if (adminTapCount >= 5) {
+        adminTapCount = 0;
+        localStorage.removeItem(STORAGE_KEY_RECORD);
+        document.cookie = `${STORAGE_KEY_RECORD}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+        document.getElementById('blindbox-result-badge').classList.add('hidden');
+        updateProgress();
+        showToast('🛠️ [运营测试模式] 已重置当前设备盲盒抽奖资格');
+      }
     }
 
     // ================= 7. 生成微信分享长图海报（html2canvas） =================
