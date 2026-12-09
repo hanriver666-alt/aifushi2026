@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026灵魂拷问 · 年度回忆手账 | Dr.Evers 爱肤师</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts 手写字体与艺术圆体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <!-- html2canvas 用于生成微信长按保存的分享手账海报 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --spruce-teal: #0E6E6B;
+      --spruce-mid: #16827E;
+      --cream-paper: #F8F4EA;
+      --cream-card: #FDFBF7;
+      --coral-peach: #F39B82;
+      --coral-deep: #E57F63;
+      --mint-sage: #DCE8E5;
+      --mint-light: #EBF3F1;
+      --warm-gold: #E5BA73;
+      --charcoal-ink: #263231;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #094D4B;
+      font-family: 'Noto Sans SC', sans-serif;
+      color: var(--charcoal-ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 手机主框架（深云杉绿外框 + 顶部品牌栏） */
+    #app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0D6B68 0%, #117A76 50%, #0B5C59 100%);
+      position: relative;
+      padding: 10px 10px 78px 10px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 字体家族 */
+    .font-art {
+      font-family: 'ZCOOL KuaiLe', 'Fredoka', cursive, sans-serif;
+    }
+    .font-hand {
+      font-family: 'Ma Shan Zheng', cursive, sans-serif;
+    }
+    .font-y2k {
+      font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
+    }
+
+    /* 暖奶油纸张肌理 */
+    .cream-canvas {
+      background-color: #F8F4EA;
+      background-image: 
+        radial-gradient(rgba(14, 110, 107, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(229, 186, 115, 0.14) 1px, transparent 0),
+        linear-gradient(180deg, #FAF7F0 0%, #F4EFE2 100%);
+      background-size: 22px 22px, 31px 31px, 100% 100%;
+      background-position: 0 0, 11px 11px, 0 0;
+    }
+
+    /* 柔和地图底纹装饰 */
+    .map-grid-bg {
+      background-color: #EDF2EE;
+      background-image: 
+        linear-gradient(90deg, rgba(14, 110, 107, 0.08) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(14, 110, 107, 0.08) 2px, transparent 2px),
+        linear-gradient(45deg, rgba(229, 186, 115, 0.14) 25%, transparent 25%);
+      background-size: 28px 28px, 28px 28px, 56px 56px;
+    }
+
+    /* 复古 Y2K OS 窗口边框与阴影 */
+    .y2k-window {
+      background: #FDFBF7;
+      border: 1.5px solid #4A6361;
+      border-radius: 10px;
+      box-shadow: 3px 4px 0px rgba(38, 50, 49, 0.16);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .y2k-titlebar {
+      background: linear-gradient(90deg, #C9DCD8 0%, #DCE8E5 100%);
+      border-bottom: 1.5px solid #4A6361;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 螺旋活页笔记本便签纸（Q4用） */
+    .spiral-note {
+      background-color: #FAF4E4;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 25px,
+        rgba(138, 122, 98, 0.26) 26px
+      );
+      border: 1.5px solid #7E6D56;
+      border-radius: 8px;
+      box-shadow: 3px 4px 0px rgba(38, 50, 49, 0.14);
+      position: relative;
+    }
+
+    /* 拍立得相框（Q3用） */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 7px 7px 22px 7px;
+      border: 1.5px solid #7A8B89;
+      border-radius: 4px;
+      box-shadow: 2px 5px 12px rgba(38, 50, 49, 0.18);
+      position: relative;
+    }
+
+    /* 半透明和纸胶带 */
+    .washi-tape {
+      position: absolute;
+      height: 16px;
+      width: 54px;
+      background: rgba(226, 207, 173, 0.8);
+      border-left: 1px dashed rgba(92, 75, 50, 0.25);
+      border-right: 1px dashed rgba(92, 75, 50, 0.25);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* 2026 灵魂拷问立体描边大字 */
+    .title-2026-teal {
+      color: #218E8A;
+      -webkit-text-stroke: 1.5px #263231;
+      text-shadow: 2px 3px 0px rgba(38, 50, 49, 0.2);
+    }
+    .title-2026-coral {
+      color: #F49E84;
+      -webkit-text-stroke: 1.5px #263231;
+      text-shadow: 2px 3px 0px rgba(38, 50, 49, 0.2);
+    }
+
+    /* 选项按钮样式 */
+    .choice-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.2px solid #9BB2AF;
+      background: #FFFFFF;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #263231;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-chip:active {
+      transform: scale(0.98);
+    }
+    .choice-chip.selected {
+      background: #E4F2EF;
+      border-color: #0E6E6B;
+      font-weight: 700;
+      color: #0B5855;
+      box-shadow: 1px 2px 0px #0E6E6B;
+    }
+    .choice-chip.selected-coral {
+      background: #FFF0EB;
+      border-color: #E57F63;
+      font-weight: 700;
+      color: #9C3E25;
+      box-shadow: 1px 2px 0px #E57F63;
+    }
+
+    /* 记忆碎片点亮动画 */
+    @keyframes fragmentPop {
+      0% { transform: scale(0.75) rotate(-10deg); }
+      55% { transform: scale(1.2) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .fragment-slot {
+      transition: all 0.3s ease;
+    }
+    .fragment-slot.locked {
+      filter: grayscale(100%) opacity(0.42);
+      transform: scale(0.92);
+    }
+    .fragment-slot.unlocked {
+      filter: none;
+      animation: fragmentPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 磁带旋转动画（Q5用） */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spinning {
+      animation: spinReel 2.8s linear infinite;
+      transform-origin: center;
+    }
+
+    /* 盲盒解锁晃动提示 */
+    @keyframes boxWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-3deg) scale(1.03); }
+      40% { transform: rotate(3deg) scale(1.03); }
+      60% { transform: rotate(-2deg) scale(1.02); }
+      80% { transform: rotate(2deg) scale(1.02); }
+    }
+    .blindbox-ready {
+      animation: boxWiggle 1.8s ease-in-out infinite;
+    }
+
+    /* 自定义输入框微调 */
+    .mini-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #7D9693;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-size: 11px;
+      color: #263231;
+      outline: none;
+    }
+    .mini-input:focus {
+      border-style: solid;
+      border-color: #0E6E6B;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ================= 可导出截图的主体手账容器 ================= -->
+    <div id="capture-scrapbook" class="rounded-2xl overflow-hidden border-2 border-[#263231] shadow-xl cream-canvas relative">
+      
+      <!-- 1. 顶部复古浏览器标签栏 + Dr.Evers 爱肤师品牌徽章 -->
+      <div class="bg-[#0E6E6B] px-2.5 pt-2 pb-1.5 flex items-center justify-between border-b border-[#263231]">
+        <!-- 浏览器多标签页 -->
+        <div class="flex items-center gap-1 overflow-hidden">
+          <!-- 红黄绿三点 -->
+          <div class="flex items-center gap-1 mr-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#F38B75] border border-[#263231]/50"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#F2C96B] border border-[#263231]/50"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#73C6A8] border border-[#263231]/50"></span>
+          </div>
+          <!-- 激活标签 -->
+          <div class="bg-[#F8F4EA] text-[#263231] text-[10px] font-bold px-2 py-0.5 rounded-t-md border-t border-x border-[#263231] flex items-center gap-1 whitespace-nowrap">
+            <span>📅</span>
+            <span>2026 memory</span>
+          </div>
+          <!-- 次级标签 -->
+          <div class="bg-[#DCE8E5]/90 text-[#263231] text-[10px] font-medium px-2 py-0.5 rounded-t-md border-t border-x border-[#263231]/60 hidden sm:flex items-center gap-1 whitespace-nowrap">
+            <span>❓</span>
+            <span>灵魂拷问</span>
+          </div>
+        </div>
+
+        <!-- 右侧 Dr.Evers 爱肤师冬季雪花DE圆形Logo -->
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <!-- 手绘质感 DE 雪花圆徽章 SVG -->
+          <svg class="w-8 h-8 drop-shadow" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="37" fill="#0E6E6B" stroke="#F8F1E1" stroke-width="3.5"/>
+            <circle cx="40" cy="40" r="31" fill="none" stroke="#F8F1E1" stroke-width="2" stroke-dasharray="18 3 12 2"/>
+            <!-- 飘落雪花点缀 -->
+            <g stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round">
+              <path d="M21 20 L21 26 M18 23 L24 23 M19 21 L23 25 M23 21 L19 25"/>
+              <path d="M58 55 L58 61 M55 58 L61 58 M56 56 L60 60 M60 56 L56 60"/>
+            </g>
+            <circle cx="32" cy="16" r="1.4" fill="#FFFDF8"/>
+            <circle cx="56" cy="24" r="1.6" fill="#FFFDF8"/>
+            <circle cx="22" cy="54" r="1.5" fill="#FFFDF8"/>
+            <circle cx="46" cy="63" r="1.3" fill="#FFFDF8"/>
+            <!-- 手绘连体 DE 字母 -->
+            <path d="M27 29 C23 29 22 33 22 40 C22 47 23 51 27 51 L33 51 C38 51 40 46 40 40 C40 34 38 29 33 29 Z" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M55 30 L45 30 C42 30 41 33 41 40 C41 47 42 50 45 50 L55 50 M42 40 L52 40" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="leading-tight text-white">
+            <div class="font-y2k font-bold text-xs tracking-wide">Dr.Evers</div>
+            <div class="text-[10px] text-[#DCE8E5] tracking-widest">爱肤师</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 浏览器地址栏 -->
+      <div class="bg-[#E6EFEA] px-2.5 py-1.5 border-b border-[#8FA8A5] flex items-center gap-2 text-[11px] text-[#4C6664]">
+        <div class="flex items-center gap-1.5 font-bold">
+          <span>←</span>
+          <span>→</span>
+          <span>↻</span>
+        </div>
+        <div class="flex-1 bg-white border border-[#9BB2AF] rounded-full px-2.5 py-0.5 flex items-center justify-between text-[10px]">
+          <span class="truncate text-[#263231] font-medium">🔍 https://drevers.2026-memory-lab.cn</span>
+          <span class="text-[#E5BA73]">★</span>
+        </div>
+        <button type="button" onclick="quickFillAll()" class="bg-[#0E6E6B] text-white text-[10px] px-2 py-0.5 rounded-full font-medium active:scale-95 whitespace-nowrap">
+          一键体验
+        </button>
+      </div>
+
+      <!-- 3. 主视觉标题区 -->
+      <header class="relative px-3 pt-4 pb-2.5 text-center">
+        <!-- 左侧四角星闪光装饰 -->
+        <svg class="w-8 h-8 text-[#E5BA73] absolute left-3 top-3" viewBox="0 0 36 36">
+          <path d="M18 2 L21 14 L33 18 L21 22 L18 34 L15 22 L3 18 L15 14 Z" fill="currentColor" stroke="#263231" stroke-width="1.2"/>
+        </svg>
+        <svg class="w-4 h-4 text-[#73C6A8] absolute left-10 top-2" viewBox="0 0 24 24">
+          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor" stroke="#263231" stroke-width="1.2"/>
+        </svg>
+        <!-- 右侧雪花与手绘小箭头 -->
+        <svg class="w-7 h-7 text-[#0E6E6B] absolute right-3 top-4" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M16 4 V28 M4 16 H28 M8 8 L24 24 M24 8 L8 24"/>
+        </svg>
+
+        <h1 class="font-art text-[34px] sm:text-[38px] leading-none tracking-wide select-none">
+          <span class="title-2026-teal font-y2k">2026</span><span class="title-2026-coral">灵魂拷问</span>
+        </h1>
+        <div class="mt-1.5 inline-flex items-center gap-1.5">
+          <span class="font-bold text-sm tracking-wider text-[#263231]">年度回忆手账 • MEMORY LAB</span>
+        </div>
+
+        <!-- 玩法引导窗口条 -->
+        <div class="mt-2.5 y2k-window bg-[#FDFBF7]">
+          <div class="y2k-titlebar !py-0.5">
+            <div class="flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-[#F38B75]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#F2C96B]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#73C6A8]"></span>
+            </div>
+            <span class="text-[9px] text-[#5C7573] font-mono">_ □ ×</span>
+          </div>
+          <div class="py-1.5 px-2 text-[11px] sm:text-xs font-bold text-[#263231] flex items-center justify-center gap-1">
+            <span>回答5道年度灵魂拷问</span>
+            <span class="text-[#0E6E6B]">→</span>
+            <span>集齐5枚记忆碎片</span>
+            <span class="text-[#E57F63]">→</span>
+            <span>抽取专属变美盲盒</span>
+            <span>✨</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 4. 五道灵魂拷问手账拼贴主区 -->
+      <main class="px-2.5 space-y-3 relative">
+        
+        <!-- 隐约地图网格背景层 -->
+        <div class="map-grid-bg rounded-xl p-2 border border-[#B8CCC8] space-y-3 relative">
+
+          <!-- ========== Q1: 如果给2026年的自己颁个奖？ ========== -->
+          <section id="card-q1" class="y2k-window">
+            <div class="y2k-titlebar">
+              <div class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-[#F38B75]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#F2C96B]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#73C6A8]"></span>
+                <span class="text-[10px] font-bold text-[#3D5654] ml-1">AWARD_2026.exe</span>
+              </div>
+              <span id="status-q1" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
+            </div>
+            <div class="p-2.5">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="font-bold text-sm text-[#263231]">Q1：如果给2026年的自己颁个奖？</h2>
+                <span class="font-hand text-sm text-[#0E6E6B] -rotate-3 border-b border-[#0E6E6B]">你辛苦啦!</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <!-- 左侧金牌徽章插画 -->
+                <div class="flex-shrink-0 flex flex-col items-center">
+                  <svg class="w-14 h-16 drop-shadow-xs" viewBox="0 0 64 76">
+                    <path d="M22 44 L16 70 L26 63 L32 70 L32 44 Z" fill="#F39B82" stroke="#263231" stroke-width="1.5"/>
+                    <path d="M42 44 L48 70 L38 63 L32 70 L32 44 Z" fill="#73C6A8" stroke="#263231" stroke-width="1.5"/>
+                    <circle cx="32" cy="28" r="21" fill="#F7D58B" stroke="#263231" stroke-width="1.8"/>
+                    <circle cx="32" cy="28" r="16" fill="#FCE6B4" stroke="#C6933E" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <path d="M32 16 L35.5 23.5 L43.5 24.5 L37.8 30 L39.2 38 L32 34 L24.8 38 L26.2 30 L20.5 24.5 L28.5 23.5 Z" fill="#E5BA73" stroke="#263231" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <!-- 右侧奖项多选一 -->
+                <div class="flex-1 space-y-1.5">
+                  <button type="button" onclick="answerQuestion(1, '最强熬夜自愈奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">☐</span>
+                    <span>最强熬夜自愈奖（黑眼圈但精神）</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(1, '假装情绪稳定奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">☐</span>
+                    <span>假装情绪稳定奖（内心已演完一万集）</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(1, '努力爱自己奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">☐</span>
+                    <span>努力爱自己奖（有好好护肤和吃饭！）</span>
+                  </button>
+                  <input type="text" id="custom-q1" oninput="handleCustomInput(1, this.value)" placeholder="✏️ 或输入你的专属奖项名称..." class="mini-input" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== Q2: 今年对自己说得最多的一句话是？ ========== -->
+          <section id="card-q2" class="y2k-window">
+            <div class="y2k-titlebar">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold text-[#3D5654]">💬 INNER_VOICE_2026</span>
+              </div>
+              <span id="status-q2" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
+            </div>
+            <div class="p-2.5 bg-[#F5F9F8]">
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q2：今年对自己说得最多的一句话是？</h2>
+              <div class="flex items-start gap-2">
+                <!-- 头像气泡 -->
+                <div class="w-9 h-9 rounded-full bg-[#DCE8E5] border border-[#4A6361] flex items-center justify-center text-base flex-shrink-0 mt-0.5">
+                  🫧
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <button type="button" onclick="answerQuestion(2, '“算了，先睡一觉”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">💭</span>
+                    <span>“算了，天大的事明天睡醒再说”</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(2, '“今晚一定不熬夜了”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">🌙</span>
+                    <span>“今晚11点一定放下手机睡觉！（第108次）”</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(2, '“开心最重要，爱自己”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">🌷</span>
+                    <span>“没关系，我已经做得超级棒了”</span>
+                  </button>
+                  <input type="text" id="custom-q2" oninput="handleCustomInput(2, this.value)" placeholder="✏️ 写下你的2026年度口头禅..." class="mini-input" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== Q3: 2026年，哪一个瞬间让你觉得“人间值得”？ ========== -->
+          <section id="card-q3" class="y2k-window">
+            <div class="y2k-titlebar">
+              <span class="text-[10px] font-bold text-[#3D5654]">📷 WORTH_IT_MOMENT.jpg</span>
+              <span id="status-q3" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
+            </div>
+            <div class="p-2.5">
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q3：2026年，哪一个瞬间让你觉得“人间值得”？</h2>
+              <div class="grid grid-cols-12 gap-2.5 items-center">
+                <!-- 左侧拍立得相框（支持点击上传手机照片） -->
+                <div class="col-span-5 relative pt-1">
+                  <div class="washi-tape -top-1 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                  <div class="polaroid-frame -rotate-2">
+                    <div onclick="document.getElementById('q3-photo-upload').click()" class="w-full aspect-square bg-[#F4E6D4] rounded-xs overflow-hidden relative cursor-pointer group">
+                      <img id="q3-polaroid-img" src="" alt="2026人间值得瞬间" class="w-full h-full object-cover" />
+                      <div class="absolute bottom-1 inset-x-1 bg-black/55 text-white text-[9px] text-center py-0.5 rounded-xs">
+                        点击传你的照片 📷
+                      </div>
+                    </div>
+                    <!-- 右下角双爱心贴纸 -->
+                    <div class="absolute bottom-1 right-1.5 text-xs">💕</div>
+                  </div>
+                  <input type="file" id="q3-photo-upload" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event)" />
+                </div>
+
+                <!-- 右侧选项 -->
+                <div class="col-span-7 space-y-1.5">
+                  <button type="button" onclick="answerQuestion(3, '偶遇橘子海日落与晚风', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">🌅</span>
+                    <span>下班路上偶遇绝美日落与温柔晚风</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(3, '皮肤透亮素颜发光的早晨', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">✨</span>
+                    <span>照镜子发现皮肤透亮、状态超在线的瞬间</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(3, '和好朋友吃顿热气腾腾的饭', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">🍲</span>
+                    <span>和喜欢的人一起大笑、被爱包围的时刻</span>
+                  </button>
+                  <input type="text" id="custom-q3" oninput="handleCustomInput(3, this.value)" placeholder="✏️ 记录你的独家高光瞬间..." class="mini-input" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== Q4: 过去这一年，皮肤和身体最想对你吐槽什么？ ========== -->
+          <section id="card-q4" class="spiral-note p-3 pt-4 mt-2">
+            <!-- 顶部和纸胶带 -->
+            <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-1"></div>
+            <!-- 活页装订孔装饰 -->
+            <div class="flex justify-between px-3 -mt-2 mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DCE8E5] border border-[#7E6D56]"></span>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-bold text-sm text-[#263231]">Q4：过去这一年，皮肤和身体最想对你吐槽什么？</h2>
+              <span id="status-q4" class="text-[10px] font-bold text-[#E57F63] flex-shrink-0 ml-1">未解锁</span>
+            </div>
+
+            <div class="space-y-1.5 relative z-10">
+              <button type="button" onclick="answerQuestion(4, '“谢谢你终于舍得敷面膜了！”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">🧴</span>
+                <span>“谢谢你今年终于舍得好好护理我了！”</span>
+              </button>
+              <button type="button" onclick="answerQuestion(4, '“别熬啦，本皮肤要抗议啦！”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">🩹</span>
+                <span>“求求别熬夜刷手机啦，我要长小情绪了！”</span>
+              </button>
+              <button type="button" onclick="answerQuestion(4, '“多喝水少吃甜，我会更发光~”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">💧</span>
+                <span>“奶茶少喝半杯，多补水我会更透亮哦~”</span>
+              </button>
+              <input type="text" id="custom-q4" oninput="handleCustomInput(4, this.value)" placeholder="✏️ 替你的皮肤说句悄悄话..." class="mini-input" />
+            </div>
+          </section>
+
+          <!-- ========== Q5: 给2026的回忆拍张照片，背景音乐会是？ ========== -->
+          <section id="card-q5" class="y2k-window">
+            <div class="y2k-titlebar">
+              <span class="text-[10px] font-bold text-[#3D5654]">🎵 MEMORY_BGM_PLAYER.mp3</span>
+              <span id="status-q5" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
+            </div>
+            <div class="p-2.5 bg-[#EFF5F3]">
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q5：给2026的回忆拍张照片，背景音乐会是？</h2>
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <!-- 左侧复古磁带插画（选中后磁带轴会转动并播放轻柔音效） -->
+                <div class="col-span-5 flex flex-col items-center">
+                  <div class="w-full bg-[#92C2BC] border-2 border-[#263231] rounded-lg p-1.5 shadow-xs">
+                    <div class="bg-[#FDFBF7] border border-[#263231] rounded-xs px-1.5 py-1 flex items-center justify-between">
+                      <svg id="cassette-reel-left" class="w-6 h-6 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21"/>
+                      </svg>
+                      <div class="h-3 flex-1 mx-1 bg-[#4A3B32] rounded-xs"></div>
+                      <svg id="cassette-reel-right" class="w-6 h-6 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21"/>
+                      </svg>
+                    </div>
+                    <div class="mt-1.5 h-2 bg-[#4A6361] rounded-xs w-4/5 mx-auto"></div>
+                  </div>
+                  <!-- 迷你播放器进度条 -->
+                  <div class="w-full flex items-center justify-between text-[10px] text-[#0E6E6B] font-bold mt-1.5 px-1">
+                    <span>⏮</span>
+                    <span id="bgm-status-label">点击选曲 ▶</span>
+                    <span>⏭</span>
+                  </div>
+                </div>
+
+                <!-- 右侧三首BGM选项 -->
+                <div class="col-span-7 space-y-1.5">
+                  <button type="button" onclick="selectBGM('欢快自由的轻快BGM', 0, this)" class="choice-chip q5-opt">
+                    <span class="opt-box">🎶</span>
+                    <span>欢快自由的BGM（元气满满向前冲）</span>
+                  </button>
+                  <button type="button" onclick="selectBGM('温柔治愈单曲循环', 1, this)" class="choice-chip q5-opt">
+                    <span class="opt-box">🎹</span>
+                    <span>治愈单曲循环（松弛感午后阳光）</span>
+                  </button>
+                  <button type="button" onclick="selectBGM('偶尔emo的深夜旋律', 2, this)" class="choice-chip q5-opt">
+                    <span class="opt-box">🎧</span>
+                    <span>偶尔emo的深夜旋律（允许自己脆弱一下）</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 5. 记忆碎片收集器 + 抽取专属爱肤师变美盲盒区 -->
+        <div class="grid grid-cols-12 gap-2.5 items-stretch pt-1">
+          
+          <!-- 左侧 7列：5枚记忆碎片收集盒 -->
+          <div class="col-span-7 y2k-window flex flex-col justify-between">
+            <div class="y2k-titlebar">
+              <span class="text-[10px] font-bold text-[#263231]">5枚记忆碎片</span>
+              <span class="text-[9px] text-[#5C7573]">_ □ ×</span>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between items-center text-center">
+              <div class="grid grid-cols-5 gap-1 w-full my-auto py-1">
+                <!-- 碎片1：金色颁奖星 -->
+                <div id="frag-1" class="fragment-slot locked flex flex-col items-center">
+                  <div class="w-9 h-9 rounded-lg bg-[#FFF8E6] border border-[#E5BA73] flex items-center justify-center text-lg shadow-2xs">⭐</div>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">荣誉星</span>
+                </div>
+                <!-- 碎片2：粉红心动心 -->
+                <div id="frag-2" class="fragment-slot locked flex flex-col items-center">
+                  <div class="w-9 h-9 rounded-lg bg-[#FFF0EC] border border-[#F39B82] flex items-center justify-center text-lg shadow-2xs">💖</div>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">心动心</span>
+                </div>
+                <!-- 碎片3：治愈甜点 -->
+                <div id="frag-3" class="fragment-slot locked flex flex-col items-center">
+                  <div class="w-9 h-9 rounded-lg bg-[#FDF5E8] border border-[#D8B48A] flex items-center justify-center text-lg shadow-2xs">🧁</div>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">小确幸</span>
+                </div>
+                <!-- 碎片4：修护创可贴 -->
+                <div id="frag-4" class="fragment-slot locked flex flex-col items-center">
+                  <div class="w-9 h-9 rounded-lg bg-[#F9EFE4] border border-[#CFA67E] flex items-center justify-center text-lg shadow-2xs">🩹</div>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">自愈力</span>
+                </div>
+                <!-- 碎片5：爱肤精华瓶 -->
+                <div id="frag-5" class="fragment-slot locked flex flex-col items-center">
+                  <div class="w-9 h-9 rounded-lg bg-[#E6F3F1] border border-[#0E6E6B] flex items-center justify-center text-lg shadow-2xs">🧴</div>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">发光瓶</span>
+                </div>
+              </div>
+
+              <div class="w-full pt-1.5 border-t border-dashed border-[#B8CCC8]">
+                <p id="fragment-progress-text" class="text-xs font-bold text-[#263231]">
+                  记忆碎片已收集 <span class="text-[#0E6E6B] text-sm">0</span>/5
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧 5列：Dr.Evers 专属变美盲盒 -->
+          <div class="col-span-5 y2k-window bg-[#EBF3F1] flex flex-col justify-between p-2 text-center relative">
+            <div class="flex-1 flex flex-col items-center justify-center">
+              <!-- 盲盒立体礼盒 SVG -->
+              <div id="blindbox-graphic" class="relative my-1">
+                <svg class="w-20 h-20 mx-auto drop-shadow" viewBox="0 0 90 90">
+                  <!-- 盒子主体 -->
+                  <polygon points="18,36 45,48 45,82 18,70" fill="#FDF8EE" stroke="#263231" stroke-width="1.6"/>
+                  <polygon points="72,36 45,48 45,82 72,70" fill="#DCE8E5" stroke="#263231" stroke-width="1.6"/>
+                  <!-- 盒盖 -->
+                  <polygon points="14,28 45,16 76,28 45,40" fill="#98CEC7" stroke="#263231" stroke-width="1.6"/>
+                  <polygon points="14,28 45,40 45,46 14,34" fill="#7AB8B0" stroke="#263231" stroke-width="1.6"/>
+                  <polygon points="76,28 45,40 45,46 76,34" fill="#63A39B" stroke="#263231" stroke-width="1.6"/>
+                  <!-- 丝带与蝴蝶结 -->
+                  <path d="M45 27 C34 15 24 22 33 28 C38 30 43 29 45 27 Z" fill="#F39B82" stroke="#263231" stroke-width="1.4"/>
+                  <path d="M45 27 C56 15 66 22 57 28 C52 30 47 29 45 27 Z" fill="#F39B82" stroke="#263231" stroke-width="1.4"/>
+                  <text x="31" y="61" font-size="8" font-weight="bold" fill="#0E6E6B" transform="rotate(22 31 61)">Dr.Evers</text>
+                </svg>
+              </div>
+              <div id="blindbox-result-badge" class="hidden bg-[#FFF4E2] border border-[#E5BA73] rounded-md px-1.5 py-0.5 text-[10px] font-bold text-[#8A5A19] mb-1">
+                已解锁专属盲盒
+              </div>
+            </div>
+
+            <button type="button" id="btn-draw-blindbox" onclick="handleDrawBlindBox()" class="w-full py-1.5 px-1.5 rounded-lg bg-[#FCE7C8] border border-[#263231] text-[#263231] font-bold text-[11px] leading-tight shadow-2xs active:scale-95 transition">
+              🎁 点击抽取变美盲盒 &gt;
+            </button>
+          </div>
+
+        </div>
+
+        <!-- 6. 暖心收尾与 Dr.Evers 爱肤师品牌落款卡片 -->
+        <footer class="mt-3 rounded-xl bg-gradient-to-r from-[#F9F2E2] via-[#FDF8EC] to-[#F5EAD4] border-2 border-[#D4BC94] p-3.5 relative overflow-hidden shadow-xs">
+          <!-- 左下雪花与星星 -->
+          <svg class="w-6 h-6 text-[#E5BA73] absolute left-2 top-2" viewBox="0 0 24 24">
+            <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor" stroke="#8C6D3F" stroke-width="0.8"/>
+          </svg>
+          <svg class="w-5 h-5 text-[#7AB8B0] absolute left-8 bottom-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 3 V21 M3 12 H21 M6 6 L18 18 M18 6 L6 18"/>
+          </svg>
+
+          <div class="flex items-center justify-between gap-2 relative z-10 pl-4">
+            <div class="flex-1">
+              <p class="font-bold text-[15px] sm:text-base text-[#263231] tracking-wide leading-snug">
+                2027，记得把更多的爱留给自己。
+              </p>
+              <p class="text-right font-bold text-xs sm:text-sm text-[#0E6E6B] mt-2 pr-2">
+                —— Dr.Evers 爱肤师
+              </p>
+            </div>
+
+            <!-- 右侧品牌雪花 DE 盖章印记 -->
+            <div class="flex flex-col items-center flex-shrink-0">
+              <svg class="w-12 h-12" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="37" fill="#0E6E6B" stroke="#E5BA73" stroke-width="2.5"/>
+                <circle cx="40" cy="40" r="31" fill="none" stroke="#F8F1E1" stroke-width="2" stroke-dasharray="16 3 10 2"/>
+                <g stroke="#FFFDF8" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M21 20 L21 26 M18 23 L24 23"/>
+                  <path d="M58 55 L58 61 M55 58 L61 58"/>
+                </g>
+                <path d="M27 29 C23 29 22 33 22 40 C22 47 23 51 27 51 L33 51 C38 51 40 46 40 40 C40 34 38 29 33 29 Z" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M55 30 L45 30 C42 30 41 33 41 40 C41 47 42 50 45 50 L55 50 M42 40 L52 40" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-y2k text-[8px] font-bold text-[#8A6B3E] tracking-tighter mt-0.5 leading-none text-center">
+                KEEP LOVING<br/>YOURSELF
+              </span>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+      <div class="h-3"></div>
+    </div>
+
+    <!-- ================= 底部微信服务号双按钮操作栏 ================= -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#E8F1EF]/95 backdrop-blur-md border-t-2 border-[#0E6E6B] px-3 py-2.5 flex items-center justify-around z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
+      <button type="button" onclick="generateScrapbookPoster()" class="flex-1 py-2 text-center font-bold text-sm text-[#263231] hover:text-[#0E6E6B] active:scale-95 transition">
+        【生成我的手账】
+      </button>
+      <div class="w-[1.5px] h-5 bg-[#8FA8A5]"></div>
+      <button type="button" onclick="openShareGuide()" class="flex-1 py-2 text-center font-bold text-sm text-[#0E6E6B] hover:text-[#E57F63] active:scale-95 transition">
+        【分享给好友】
+      </button>
+    </div>
+
+    <!-- ================= 弹窗1：爱肤师专属变美盲盒开箱结果 ================= -->
+    <div id="blindbox-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+      <div class="y2k-window max-w-[350px] w-full bg-[#FDFBF7] overflow-hidden">
+        <div class="y2k-titlebar !bg-[#0E6E6B] !text-white">
+          <span class="text-xs font-bold">🎁 Dr.Evers 爱肤师 · 专属变美盲盒</span>
+          <button type="button" onclick="closeModal('blindbox-modal')" class="w-6 h-6 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
+        </div>
+        <div class="p-4 text-center cream-canvas">
+          <div id="prize-emoji" class="text-5xl mb-2">✨</div>
+          <span class="inline-block bg-[#DCE8E5] text-[#0E6E6B] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+            2027 专属肌肤守护签
+          </span>
+          <h3 id="prize-title" class="font-art text-2xl text-[#263231] mt-1">水光透亮守护盲盒</h3>
+          <p id="prize-desc" class="text-xs text-[#4A6361] leading-relaxed mt-2 bg-white/90 p-2.5 rounded-lg border border-[#B8CCC8]">
+            致努力发光的你：新的一年告别暗沉与熬夜疲惫，Dr.Evers 爱肤师为你定制水润透亮肌能量，愿你素颜也自带高光！
+          </p>
+
+          <!-- 专属爱肤师福利卡券占位 -->
+          <div class="mt-3 bg-[#FFF5E8] border-2 border-dashed border-[#E5BA73] rounded-xl p-2.5">
+            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师粉丝专属礼遇</div>
+            <div id="prize-perk" class="text-sm font-bold text-[#0E6E6B] mt-0.5">2027 焕亮水光肌体验礼包 1 份</div>
+            <div class="text-[10px] text-[#7A6A53] mt-0.5">凭手账截图联系您的专属爱肤师核销</div>
+          </div>
+
+          <div class="mt-4 flex gap-2">
+            <button type="button" onclick="redrawBlindBox()" class="flex-1 py-2 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
+              🔄 再抽一次
+            </button>
+            <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.4] py-2 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
+              贴入手账并生成长图 ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 弹窗2：高清手账海报长按保存（微信专用） ================= -->
+    <div id="poster-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+      <div class="bg-[#FDFBF7] rounded-2xl p-3 max-w-[360px] w-full flex flex-col items-center border-2 border-[#0E6E6B] shadow-2xl">
+        <div class="w-full flex items-center justify-between mb-2">
+          <span class="font-bold text-sm text-[#0E6E6B]">✨ 你的2026年度回忆手账</span>
+          <button type="button" onclick="closeModal('poster-modal')" class="w-7 h-7 rounded-full bg-[#DCE8E5] text-[#263231] font-bold text-xs">✕</button>
+        </div>
+        <div class="w-full max-h-[65vh] overflow-y-auto rounded-xl border border-[#B8CCC8] bg-[#0E6E6B]">
+          <img id="poster-result-img" src="" alt="2026灵魂拷问手账" class="w-full h-auto block" />
+        </div>
+        <div class="mt-2.5 w-full bg-[#E8F1EF] border border-[#0E6E6B]/30 rounded-xl py-2 px-3 text-center">
+          <p class="text-xs font-bold text-[#0E6E6B]">👆 长按上方图片保存到手机相册</p>
+          <p class="text-[10px] text-[#4A6361] mt-0.5">发朋友圈晒出你的2026灵魂拷问 & 爱肤师盲盒</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 弹窗3：微信右上角分享好友引导蒙层 ================= -->
+    <div id="share-overlay" onclick="closeModal('share-overlay')" class="fixed inset-0 bg-black/75 z-50 hidden flex-col items-end p-5 text-white">
+      <div class="flex flex-col items-end mr-2 mt-1 animate-bounce">
+        <span class="text-3xl">↗️</span>
+      </div>
+      <div class="bg-[#FDFBF7] text-[#263231] rounded-2xl p-4 max-w-[280px] border-2 border-[#0E6E6B] shadow-xl mt-2 text-center">
+        <p class="font-bold text-sm text-[#0E6E6B]">点击微信右上角「•••」</p>
+        <p class="text-xs text-[#4A6361] mt-1 leading-relaxed">
+          发送给好友或分享到朋友圈，<br/>一起开启 2026 灵魂拷问与变美盲盒吧！
+        </p>
+        <span class="inline-block mt-2.5 text-[11px] bg-[#DCE8E5] text-[#0E6E6B] font-bold px-3 py-1 rounded-full">
+          我知道啦
+        </span>
+      </div>
+    </div>
+
+    <!-- 轻量提示 Toast -->
+    <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 bg-[#263231]/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+      提示
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. 初始化 Q3 拍立得默认温馨插画（纯内联SVG防跨域） =================
+    function buildPolaroidDefaultSVG() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCE4C8"/>
+              <stop offset="55%" stop-color="#F6B494"/>
+              <stop offset="100%" stop-color="#98C4BE"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="240" fill="url(#sky)"/>
+          <circle cx="155" cy="82" r="28" fill="#FFF7DF" opacity="0.9"/>
+          <path d="M0 155 Q70 135 130 152 T240 148 L240 240 L0 240 Z" fill="#167C78" opacity="0.85"/>
+          <path d="M0 175 Q90 160 160 178 T240 172 L240 240 L0 240 Z" fill="#0E6E6B"/>
+          <text x="120" y="212" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FDFBF7" text-anchor="middle">2026 · 日落与晚风</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('q3-polaroid-img').src = buildPolaroidDefaultSVG();
+    });
+
+    // ================= 2. 答题状态管理与记忆碎片点亮逻辑 =================
+    const answers = {
+      1: null,
+      2: null,
+      3: null,
+      4: null,
+      5: null
+    };
+
+    const fragmentNames = {
+      1: '荣誉颁奖星',
+      2: '心动共鸣心',
+      3: '治愈小确幸',
+      4: '熬夜自愈力',
+      5: '爱肤发光瓶'
+    };
+
+    function answerQuestion(qNum, value, btnEl) {
+      answers[qNum] = value;
+
+      // 更新同组按钮选中样式
+      const groupBtns = document.querySelectorAll(`.q${qNum}-opt`);
+      groupBtns.forEach(btn => {
+        btn.classList.remove('selected', 'selected-coral');
+      });
+      if (btnEl) {
+        btnEl.classList.add(qNum === 4 ? 'selected-coral' : 'selected');
+      }
+
+      // 清空对应自定义输入框（避免冲突）
+      const customInput = document.getElementById(`custom-q${qNum}`);
+      if (customInput) customInput.value = '';
+
+      unlockFragment(qNum);
+    }
+
+    function handleCustomInput(qNum, val) {
+      const trimmed = val.trim();
+      const groupBtns = document.querySelectorAll(`.q${qNum}-opt`);
+      groupBtns.forEach(btn => btn.classList.remove('selected', 'selected-coral'));
+
+      if (trimmed.length > 0) {
+        answers[qNum] = trimmed;
+        unlockFragment(qNum);
+      } else {
+        answers[qNum] = null;
+        lockFragment(qNum);
+      }
+    }
+
+    function unlockFragment(qNum) {
+      const statusEl = document.getElementById(`status-q${qNum}`);
+      if (statusEl) {
+        statusEl.innerText = '已点亮 ✓';
+      }
+
+      const fragEl = document.getElementById(`frag-${qNum}`);
+      if (fragEl && fragEl.classList.contains('locked')) {
+        fragEl.classList.remove('locked');
+        fragEl.classList.add('unlocked');
+        showToast(`✨ 收集到第 ${qNum} 枚碎片：【${fragmentNames[qNum]}】`);
+      }
+      updateProgress();
+    }
+
+    function lockFragment(qNum) {
+      const statusEl = document.getElementById(`status-q${qNum}`);
+      if (statusEl) statusEl.innerText = '未解锁';
+      const fragEl = document.getElementById(`frag-${qNum}`);
+      if (fragEl) {
+        fragEl.classList.remove('unlocked');
+        fragEl.classList.add('locked');
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = Object.values(answers).filter(Boolean).length;
+      const progressText = document.getElementById('fragment-progress-text');
+      progressText.innerHTML = `记忆碎片已收集 <span class="text-[#0E6E6B] text-sm">${count}</span>/5`;
+
+      const blindboxGraphic = document.getElementById('blindbox-graphic');
+      const drawBtn = document.getElementById('btn-draw-blindbox');
+
+      if (count === 5) {
+        blindboxGraphic.classList.add('blindbox-ready');
+        drawBtn.classList.remove('bg-[#FCE7C8]');
+        drawBtn.classList.add('bg-[#F39B82]', 'text-white');
+        drawBtn.innerText = '🎁 立即抽取专属变美盲盒 >';
+      } else {
+        blindboxGraphic.classList.remove('blindbox-ready');
+        drawBtn.classList.add('bg-[#FCE7C8]');
+        drawBtn.classList.remove('bg-[#F39B82]', 'text-white');
+        drawBtn.innerText = `🎁 还差${5 - count}枚碎片解锁盲盒`;
+      }
+    }
+
+    // ================= 3. Q3 拍立得上传本地照片 =================
+    function handlePolaroidUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('q3-polaroid-img').src = e.target.result;
+        if (!answers[3]) {
+          answers[3] = '定格了2026最珍贵的瞬间';
+          unlockFragment(3);
+        } else {
+          showToast('照片已贴入拍立得相框 📷');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ================= 4. Q5 磁带旋转与 Web Audio 轻音乐和弦提示 =================
+    let audioCtx = null;
+    function playChimeMelody(trackIndex) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const chords = [
+          [523.25, 659.25, 783.99, 1046.50], // 欢快 C 大调
+          [440.00, 523.25, 659.25, 783.99],  // 治愈 Am7
+          [392.00, 493.88, 587.33, 739.99]   // 深夜 Gmaj7
+        ];
+        const notes = chords[trackIndex] || chords[0];
+        const now = audioCtx.currentTime;
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.6);
+        });
+      } catch (e) {
+        // 忽略静音模式限制
+      }
+    }
+
+    function selectBGM(label, trackIdx, btnEl) {
+      answerQuestion(5, label, btnEl);
+      document.getElementById('cassette-reel-left').classList.add('reel-spinning');
+      document.getElementById('cassette-reel-right').classList.add('reel-spinning');
+      document.getElementById('bgm-status-label').innerText = '播放中 ♪';
+      playChimeMelody(trackIdx);
+    }
+
+    // ================= 5. 一键体验（快速填满5道题） =================
+    function quickFillAll() {
+      const q1Btn = document.querySelectorAll('.q1-opt')[2];
+      const q2Btn = document.querySelectorAll('.q2-opt')[2];
+      const q3Btn = document.querySelectorAll('.q3-opt')[1];
+      const q4Btn = document.querySelectorAll('.q4-opt')[0];
+      const q5Btn = document.querySelectorAll('.q5-opt')[1];
+
+      answerQuestion(1, '努力爱自己奖', q1Btn);
+      answerQuestion(2, '“没关系，我已经做得超级棒了”', q2Btn);
+      answerQuestion(3, '皮肤透亮素颜发光的早晨', q3Btn);
+      answerQuestion(4, '“谢谢你终于舍得敷面膜了！”', q4Btn);
+      selectBGM('温柔治愈单曲循环', 1, q5Btn);
+
+      showToast('🎉 已为你点亮全部5枚记忆碎片，快去抽盲盒吧！');
+    }
+
+    // ================= 6. 抽取 Dr.Evers 爱肤师变美盲盒 =================
+    const blindBoxPrizes = [
+      {
+        emoji: '💧',
+        title: '水光透亮守护盲盒',
+        desc: '致努力发光的你：新的一年告别干燥与疲惫，Dr.Evers 爱肤师为你注入满满水光能量，愿你素颜也自带清透高光！',
+        perk: '2027 深度水光沁润护理体验礼 1 份'
+      },
+      {
+        emoji: '🌙',
+        title: '熬夜急救修护盲盒',
+        desc: '致偶尔晚睡的你：即使偶尔熬夜追梦，也有 Dr.Evers 爱肤师替你兜底修护！愿2027年你的肌肤永远元气在线。',
+        perk: '2027 熬夜肌焕活修护能量礼 1 份'
+      },
+      {
+        emoji: '🌷',
+        title: '胶原满满元气盲盒',
+        desc: '致热爱生活的你：把每一次微笑都定格成最好的状态，Dr.Evers 爱肤师陪你守住满满少女胶原感！',
+        perk: '2027 胶原紧致宠肤定制礼遇 1 份'
+      },
+      {
+        emoji: '✨',
+        title: '松弛感发光肌盲盒',
+        desc: '致温柔坚定的你：2027不必事事满分，放松心情、好好爱自己，好状态自然会如期而至~',
+        perk: '2027 爱肤师一对一肌肤定制方案 + 惊喜礼'
+      }
+    ];
+
+    let currentPrize = null;
+
+    function handleDrawBlindBox() {
+      const count = Object.values(answers).filter(Boolean).length;
+      if (count < 5) {
+        showToast(`还差 ${5 - count} 道灵魂拷问未回答哦，集齐碎片即可开盒~`);
+        // 滚动到第一个未回答的问题
+        for (let i = 1; i <= 5; i++) {
+          if (!answers[i]) {
+            document.getElementById(`card-q${i}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            break;
+          }
+        }
+        return;
+      }
+
+      redrawBlindBox();
+      openModal('blindbox-modal');
+    }
+
+    function redrawBlindBox() {
+      const randomIdx = Math.floor(Math.random() * blindBoxPrizes.length);
+      currentPrize = blindBoxPrizes[randomIdx];
+      document.getElementById('prize-emoji').innerText = currentPrize.emoji;
+      document.getElementById('prize-title').innerText = currentPrize.title;
+      document.getElementById('prize-desc').innerText = currentPrize.desc;
+      document.getElementById('prize-perk').innerText = currentPrize.perk;
+    }
+
+    function confirmBlindBoxToScrapbook() {
+      if (currentPrize) {
+        const badge = document.getElementById('blindbox-result-badge');
+        badge.innerText = `${currentPrize.emoji} ${currentPrize.title}`;
+        badge.classList.remove('hidden');
+      }
+      closeModal('blindbox-modal');
+      generateScrapbookPoster();
+    }
+
+    // ================= 7. 生成微信分享长图海报（html2canvas） =================
+    async function generateScrapbookPoster() {
+      if (document.activeElement) document.activeElement.blur();
+      showToast('🎨 正在冲印你的2026灵魂拷问手账...');
+
+      try {
+        await new Promise(r => setTimeout(r, 150));
+        const target = document.getElementById('capture-scrapbook');
+        const canvas = await html2canvas(target, {
+          scale: 2.2,
+          useCORS: true,
+          backgroundColor: '#0E6E6B',
+          logging: false
+        });
+        document.getElementById('poster-result-img').src = canvas.toDataURL('image/png', 0.95);
+        openModal('poster-modal');
+      } catch (err) {
+        console.error(err);
+        showToast('生成遇到小波动，请再试一次哦');
+      }
+    }
+
+    // ================= 8. 通用弹窗与 Toast 工具 =================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function openShareGuide() {
+      openModal('share-overlay');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.style.opacity = '0';
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
