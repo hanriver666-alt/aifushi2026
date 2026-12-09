@@ -787,20 +787,46 @@
           <!-- 右侧 5列：Dr.Evers 专属变美代金券盲盒 -->
           <div class="col-span-5 y2k-window bg-[#EBF3F1] flex flex-col justify-between p-2 text-center relative">
             <div class="flex-1 flex flex-col items-center justify-center">
-              <!-- 盲盒立体礼盒 SVG -->
-              <div id="blindbox-graphic" class="relative my-1">
-                <svg class="w-18 h-18 mx-auto drop-shadow" viewBox="0 0 90 90">
-                  <!-- 盒子主体 -->
-                  <polygon points="18,36 45,48 45,82 18,70" fill="#FDF8EE" stroke="#263231" stroke-width="1.6"/>
-                  <polygon points="72,36 45,48 45,82 72,70" fill="#DCE8E5" stroke="#263231" stroke-width="1.6"/>
-                  <!-- 盒盖 -->
-                  <polygon points="14,28 45,16 76,28 45,40" fill="#98CEC7" stroke="#263231" stroke-width="1.6"/>
-                  <polygon points="14,28 45,40 45,46 14,34" fill="#7AB8B0" stroke="#263231" stroke-width="1.6"/>
-                  <polygon points="76,28 45,40 45,46 76,34" fill="#63A39B" stroke="#263231" stroke-width="1.6"/>
-                  <!-- 丝带与蝴蝶结 -->
-                  <path d="M45 27 C34 15 24 22 33 28 C38 30 43 29 45 27 Z" fill="#F39B82" stroke="#263231" stroke-width="1.4"/>
-                  <path d="M45 27 C56 15 66 22 57 28 C52 30 47 29 45 27 Z" fill="#F39B82" stroke="#263231" stroke-width="1.4"/>
-                  <text x="31" y="61" font-size="8" font-weight="bold" fill="#0E6E6B" transform="rotate(22 31 61)">Dr.Evers</text>
+              <!-- 高颜值复古手账风 Dr.Evers 专属盲盒礼盒插画 -->
+              <div id="blindbox-graphic" class="relative my-1 flex items-center justify-center">
+                <svg class="w-24 h-24 mx-auto drop-shadow-sm" style="width: 88px; height: 88px;" viewBox="0 0 110 110">
+                  <!-- 顶部闪光星星与雪花点缀 -->
+                  <path d="M20 22 L22 27 L27 29 L22 31 L20 36 L18 31 L13 29 L18 27 Z" fill="#E5BA73" stroke="#263231" stroke-width="1"/>
+                  <path d="M90 18 L91.5 22 L95.5 23.5 L91.5 25 L90 29 L88.5 25 L84.5 23.5 L88.5 22 Z" fill="#F39B82" stroke="#263231" stroke-width="1"/>
+                  <circle cx="88" cy="44" r="2" fill="#0E6E6B"/>
+                  <circle cx="19" cy="52" r="1.8" fill="#E5BA73"/>
+
+                  <!-- 礼盒底座阴影 -->
+                  <ellipse cx="55" cy="96" rx="30" ry="4.5" fill="rgba(14, 110, 107, 0.16)"/>
+
+                  <!-- 圆角奶油盲盒盒身 -->
+                  <rect x="25" y="42" width="60" height="50" rx="8" fill="#FDF8EE" stroke="#263231" stroke-width="2"/>
+                  <!-- 盒身右侧立体暗面 -->
+                  <path d="M75 43 C79 43 84 46 84 50 L84 84 C84 88 79 91 75 91 L72 91 L72 43 Z" fill="#F2E6D0"/>
+                  <rect x="25" y="42" width="60" height="50" rx="8" fill="none" stroke="#263231" stroke-width="2"/>
+
+                  <!-- 竖向云杉绿丝带 -->
+                  <rect x="49" y="42" width="12" height="50" fill="#0E6E6B" stroke="#263231" stroke-width="1.8"/>
+
+                  <!-- 礼盒盖子（微翘可爱感） -->
+                  <rect x="21" y="33" width="68" height="12" rx="5" fill="#98CEC7" stroke="#263231" stroke-width="2"/>
+                  <rect x="49" y="33" width="12" height="12" fill="#0E6E6B" stroke="#263231" stroke-width="1.8"/>
+
+                  <!-- 珊瑚蜜桃粉大蝴蝶结 -->
+                  <path d="M55 32 C42 16 25 22 34 32 C40 36 49 34 55 32 Z" fill="#F39B82" stroke="#263231" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M55 32 C68 16 85 22 76 32 C70 36 61 34 55 32 Z" fill="#F39B82" stroke="#263231" stroke-width="1.8" stroke-linejoin="round"/>
+                  <!-- 蝴蝶结飘带 -->
+                  <path d="M51 34 L43 44 L48 43 L53 36" fill="#E57F63" stroke="#263231" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M59 34 L67 44 L62 43 L57 36" fill="#E57F63" stroke="#263231" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- 蝴蝶结中心结扣 -->
+                  <rect x="50" y="27" width="10" height="8" rx="3.5" fill="#F7B39E" stroke="#263231" stroke-width="1.8"/>
+
+                  <!-- 盲盒正面品牌吊牌贴纸 -->
+                  <g transform="rotate(-4 55 68)">
+                    <rect x="33" y="57" width="44" height="22" rx="5" fill="#FFFDF8" stroke="#263231" stroke-width="1.5"/>
+                    <text x="55" y="67" font-family="Fredoka, sans-serif" font-size="8.5" font-weight="bold" fill="#0E6E6B" text-anchor="middle">Dr.Evers</text>
+                    <text x="55" y="76" font-family="sans-serif" font-size="7" font-weight="bold" fill="#E57F63" text-anchor="middle">变美盲盒</text>
+                  </g>
                 </svg>
               </div>
               <!-- 中奖后在手账主画面永久展示的专属代金券贴纸 -->
@@ -895,7 +921,7 @@
 
           <!-- 唯一防伪核销卡券 -->
           <div id="prize-voucher-box" class="mt-3 bg-[#FFF8EB] border-2 border-dashed border-[#E5BA73] rounded-xl p-2.5 relative">
-            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师官方代金券凭证（限领1次）</div>
+            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师官方代金券凭证（每账号限领1次）</div>
             <div id="prize-perk" class="text-sm font-black text-[#0E6E6B] mt-0.5">1,000₩ 代金券（满 20,000₩ 可用）</div>
             <div class="mt-1.5 inline-block bg-white border border-[#D4BC94] rounded-md px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#263231]">
               核销码：<span id="prize-verify-code" class="text-[#E57F63]">DE2026-0000</span>
@@ -903,33 +929,11 @@
             <div id="prize-draw-time" class="text-[9px] text-[#7A6A53] mt-1">已绑定当前设备 · 凭手账长图联系专属爱肤师核销</div>
           </div>
 
-          <!-- 分享好友阶梯升级代金券模块 -->
-          <div id="upgrade-mission-box" class="mt-2.5 bg-[#EBF3F1] border border-[#0E6E6B]/35 rounded-xl p-2.5 text-left">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[#0E6E6B]">🚀 分享好友 · 阶梯升级代金券</span>
-              <span id="upgrade-progress-badge" class="text-[10px] font-bold bg-white text-[#0E6E6B] px-2 py-0.5 rounded-full border border-[#0E6E6B]/25">0 / 5 人</span>
-            </div>
-            <p id="upgrade-rule-desc" class="text-[11px] text-[#263231] mt-1 leading-snug">
-              当前为 <b>五等奖 (1,000₩)</b>，再分享给 <b>5</b> 位好友即可升级为 <b>四等奖 (10,000₩)</b>！
-            </p>
-            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#B8CCC8] mt-1.5">
-              <div id="upgrade-progress-bar" class="h-full bg-gradient-to-r from-[#0E6E6B] to-[#F39B82] transition-all duration-300" style="width: 0%;"></div>
-            </div>
-            <div class="mt-2 flex items-center justify-between gap-2">
-              <span class="text-[9px] text-[#5C7573] leading-tight flex-1">
-                * 阶梯规则：5→4等(5人) / 4→3等(8人) / 3→2等(12人)，一等奖60,000₩不参与分享升级
-              </span>
-              <button type="button" id="btn-share-upgrade" onclick="triggerShareForUpgrade()" class="px-2.5 py-1.5 rounded-lg bg-[#E57F63] text-white font-bold text-[11px] shadow-2xs active:scale-95 whitespace-nowrap">
-                📤 分享好友+1
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-3 flex gap-2">
-            <button type="button" onclick="closeModal('blindbox-modal')" class="flex-1 py-2 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
+          <div class="mt-3.5 flex gap-2">
+            <button type="button" onclick="closeModal('blindbox-modal')" class="flex-1 py-2.5 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
               返回手账页面
             </button>
-            <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.5] py-2 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
+            <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.5] py-2.5 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
               生成带代金券的手账长图 ✨
             </button>
           </div>
@@ -980,7 +984,6 @@
     // =========================================================================
     // 【后台保密配置区】Dr.Evers 爱肤师韩元代金券盲盒与阶梯概率（前端界面绝不展示概率数字）
     // 一等奖 60,000₩ 设定 0.0001% 百万分之一极罕概率；五等奖 60.9999% 保证人人有份必中
-    // 分享升级规则：5等->4等(5人)、4等->3等(8人)、3等->2等(12人)，2等封顶，1等不可通过分享升级
     // =========================================================================
     const PRIZE_CONFIG = [
       {
@@ -993,8 +996,6 @@
         name: '60,000₩ 变美代金券',
         minSpendText: '消费满 500,000₩ 可抵扣',
         weight: 0.0001, // 百万分之一极罕概率（前端不展示）
-        shareNeedForNext: null, // 一等奖不参与分享升级
-        nextPrizeId: null,
         emoji: '👑',
         badgeBg: '#FFF3D1',
         badgeBorder: '#D49B2A',
@@ -1004,18 +1005,16 @@
         id: 'prize_2',
         level: 2,
         rank: '二等奖',
-        tierTag: 'SR 闪耀惊喜 · 升级封顶礼遇',
+        tierTag: 'SR 闪耀惊喜 · 焕颜礼遇',
         voucherAmount: '30,000₩',
         minSpend: '400,000₩',
         name: '30,000₩ 变美代金券',
         minSpendText: '消费满 400,000₩ 可抵扣',
         weight: 4,
-        shareNeedForNext: null, // 二等奖已是分享升级最高等级，不可升至一等奖
-        nextPrizeId: null,
         emoji: '💎',
         badgeBg: '#FFEAE3',
         badgeBorder: '#E57F63',
-        desc: '太幸运啦！你已拥有 30,000₩ 专属护肤基金（分享升级最高档位），2027 年把精致与水光交给 Dr.Evers 爱肤师！'
+        desc: '太幸运啦！你抽中了 30,000₩ 专属护肤基金，2027 年把精致与水光交给 Dr.Evers 爱肤师！'
       },
       {
         id: 'prize_3',
@@ -1027,12 +1026,10 @@
         name: '20,000₩ 变美代金券',
         minSpendText: '消费满 300,000₩ 可抵扣',
         weight: 10,
-        shareNeedForNext: 12, // 三等奖升二等奖需再分享 12 位好友
-        nextPrizeId: 'prize_2',
         emoji: '🫧',
         badgeBg: '#E3F3F0',
         badgeBorder: '#0E6E6B',
-        desc: '手气超赞！20,000₩ 焕肤基金已到账，再邀请 12 位好友即可升级至二等奖 30,000₩ 代金券！'
+        desc: '手气超赞！20,000₩ 焕肤基金已到账，新的一年继续做闪闪发光的自己！'
       },
       {
         id: 'prize_4',
@@ -1044,12 +1041,10 @@
         name: '10,000₩ 变美代金券',
         minSpendText: '消费满 150,000₩ 可抵扣',
         weight: 25,
-        shareNeedForNext: 8, // 四等奖升三等奖需再分享 8 位好友
-        nextPrizeId: 'prize_3',
         emoji: '🌷',
         badgeBg: '#EBF5F2',
         badgeBorder: '#6BA89E',
-        desc: '细节处的温柔偏爱最动人！10,000₩ 变美抵扣券已锁定，再邀请 8 位好友即可升级至三等奖 20,000₩ 代金券！'
+        desc: '细节处的温柔偏爱最动人！10,000₩ 变美抵扣券已锁定，2027 记得把更多的爱留给自己！'
       },
       {
         id: 'prize_5',
@@ -1061,17 +1056,15 @@
         name: '1,000₩ 变美代金券',
         minSpendText: '消费满 20,000₩ 可抵扣',
         weight: 60.9999, // 保证 100% 人人有份（前端不展示）
-        shareNeedForNext: 5, // 五等奖升四等奖需分享 5 位好友
-        nextPrizeId: 'prize_4',
         emoji: '🧴',
         badgeBg: '#FDF6E9',
         badgeBorder: '#D4BC94',
-        desc: '致认真生活的你：人人有份的 2027 开运护肤小礼金！分享给 5 位好友即可立升四等奖 10,000₩ 代金券~'
+        desc: '致认真生活的你：人人有份的 2027 开运护肤小礼金已到账，愿你新的一年肌肤水润透亮~'
       }
     ];
 
     // 本地防刷存储 Key（支持 localStorage + Cookie 双重锁定）
-    const STORAGE_KEY_RECORD = 'DREVERS_2026_VOUCHER_LOCKED_V3';
+    const STORAGE_KEY_RECORD = 'DREVERS_2026_VOUCHER_LOCKED_V4';
 
     // ================= 0. 封面页与手账主视图切换 =================
     function startMemoryJourney() {
@@ -1407,9 +1400,6 @@
         prizeId: wonPrize.id,
         rank: wonPrize.rank,
         name: wonPrize.name,
-        stageShares: 0,
-        totalShares: 0,
-        upgradedCount: 0,
         verifyCode: generateVerifyCode(),
         drawnAt: timeStr
       };
@@ -1448,13 +1438,12 @@
     }
 
     /**
-     * 将中奖代金券信息及当前分享升级进度同步渲染到弹窗与手账主页面盲盒区域
+     * 将中奖代金券信息同步渲染到弹窗与手账主页面盲盒区域（已彻底清理旧版分享升级残留代码）
      */
     function applyLockedPrizeToUI(record) {
       const prizeMeta = PRIZE_CONFIG.find(p => p.id === record.prizeId) || PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
-      const stageShares = Number(record.stageShares || 0);
 
-      // 1. 填充弹窗基本信息（绝不展示任何中奖概率）
+      // 1. 填充弹窗基本信息（前端绝不展示任何中奖概率）
       document.getElementById('prize-emoji').innerText = prizeMeta.emoji;
       document.getElementById('prize-rank-tag').innerText = `${prizeMeta.rank} · ${prizeMeta.tierTag}`;
       document.getElementById('prize-title').innerText = prizeMeta.name;
@@ -1464,48 +1453,11 @@
       document.getElementById('prize-verify-code').innerText = record.verifyCode;
       document.getElementById('prize-draw-time').innerText = `领取时间：${record.drawnAt} · 每人限抽1次`;
 
-      // 2. 渲染「分享好友阶梯升级」模块状态
-      const progressBadge = document.getElementById('upgrade-progress-badge');
-      const ruleDesc = document.getElementById('upgrade-rule-desc');
-      const progressBar = document.getElementById('upgrade-progress-bar');
-      const shareBtn = document.getElementById('btn-share-upgrade');
-
-      if (prizeMeta.level === 1) {
-        // 抽中一等奖
-        progressBadge.innerText = '已达最高殿堂';
-        ruleDesc.innerHTML = `👑 恭喜直接抽中 <b>一等奖 60,000₩</b> 至尊礼遇，已为全网最高档位！`;
-        progressBar.style.width = '100%';
-        shareBtn.innerText = '已享最高礼遇';
-        shareBtn.disabled = true;
-        shareBtn.classList.add('opacity-60');
-      } else if (prizeMeta.level === 2 || !prizeMeta.nextPrizeId) {
-        // 达到二等奖（分享升级封顶，无法升至一等奖）
-        progressBadge.innerText = '分享升级已封顶';
-        ruleDesc.innerHTML = `💎 当前已达分享升级最高礼遇 <b>二等奖 (30,000₩)</b>！<span class="text-[#9C3E25]">注：一等奖 60,000₩ 优惠极高，无法通过分享好友升级获得。</span>`;
-        progressBar.style.width = '100%';
-        shareBtn.innerText = '已达升级上限';
-        shareBtn.disabled = true;
-        shareBtn.classList.add('opacity-60');
-      } else {
-        // 五等奖(需5人) / 四等奖(需8人) / 三等奖(需12人)
-        const nextPrize = PRIZE_CONFIG.find(p => p.id === prizeMeta.nextPrizeId);
-        const need = prizeMeta.shareNeedForNext;
-        const remain = Math.max(0, need - stageShares);
-        const pct = Math.min(100, Math.round((stageShares / need) * 100));
-
-        progressBadge.innerText = `本阶进度 ${stageShares} / ${need} 人`;
-        ruleDesc.innerHTML = `再成功分享给 <b>${remain}</b> 位好友，即可从 <b>${prizeMeta.rank} (${prizeMeta.voucherAmount})</b> 升级为 <b>${nextPrize.rank} (${nextPrize.voucherAmount})</b>！`;
-        progressBar.style.width = `${pct}%`;
-        shareBtn.innerText = '📤 分享好友+1';
-        shareBtn.disabled = false;
-        shareBtn.classList.remove('opacity-60');
-      }
-
-      // 3. 同步印在手账主画面右下角盲盒卡片上（生成的长图也会包含最新升级后的代金券与门槛）
+      // 2. 同步印在手账主画面右下角盲盒卡片上（生成的长图也会包含该代金券与门槛）
       const badge = document.getElementById('blindbox-result-badge');
       badge.style.backgroundColor = prizeMeta.badgeBg;
       badge.style.borderColor = prizeMeta.badgeBorder;
-      document.getElementById('badge-rank-line').innerText = `${record.upgradedCount ? '已升级 · ' : '已锁定 · '}${prizeMeta.rank}`;
+      document.getElementById('badge-rank-line').innerText = `已锁定 · ${prizeMeta.rank}`;
       document.getElementById('badge-prize-name').innerText = `${prizeMeta.emoji} ${prizeMeta.voucherAmount} 代金券`;
       document.getElementById('badge-min-spend').innerText = `满 ${prizeMeta.minSpend} 可用`;
       document.getElementById('badge-code-line').innerText = `NO.${record.verifyCode}`;
@@ -1514,45 +1466,7 @@
       updateProgress();
     }
 
-    /**
-     * 分享好友助力升级代金券逻辑（5->4需5人，4->3需8人，3->2需12人，2等封顶不升1等）
-     */
-    function triggerShareForUpgrade() {
-      const record = getSavedDrawRecord();
-      if (!record) return;
-
-      const currentPrize = PRIZE_CONFIG.find(p => p.id === record.prizeId);
-      if (!currentPrize || !currentPrize.nextPrizeId || currentPrize.level <= 2) {
-        showToast('二等奖已是分享升级最高等级，一等奖无法通过分享升级哦~');
-        return;
-      }
-
-      // 弹出微信右上角分享引导，并记录本次分享助力（实际接入微信 JSSDK 时可绑定 onMenuShareAppMessage 回调）
-      openShareGuide();
-
-      record.stageShares = Number(record.stageShares || 0) + 1;
-      record.totalShares = Number(record.totalShares || 0) + 1;
-
-      if (record.stageShares >= currentPrize.shareNeedForNext) {
-        const nextPrize = PRIZE_CONFIG.find(p => p.id === currentPrize.nextPrizeId);
-        record.prizeId = nextPrize.id;
-        record.rank = nextPrize.rank;
-        record.name = nextPrize.name;
-        record.stageShares = 0; // 进入下一阶重新累计所需好友数（5 -> 8 -> 12）
-        record.upgradedCount = Number(record.upgradedCount || 0) + 1;
-        record.verifyCode = generateVerifyCode(); // 升级后刷新对应等级的专属核销码
-        saveDrawRecord(record);
-        applyLockedPrizeToUI(record);
-        showToast(`🎉 恭喜升级成功！已解锁【${nextPrize.rank} · ${nextPrize.voucherAmount} 代金券】！`);
-      } else {
-        const left = currentPrize.shareNeedForNext - record.stageShares;
-        saveDrawRecord(record);
-        applyLockedPrizeToUI(record);
-        showToast(`✨ 分享成功！再邀请 ${left} 位好友即可升级代金券~`);
-      }
-    }
-
-    // ================= 7. 生成微信分享长图海报（html2canvas） =================
+    // ================= 7. 生成微信分享长图海报（html2canvas + 克隆层防截断优化） =================
     async function generateScrapbookPoster() {
       if (document.activeElement) document.activeElement.blur();
       showToast('✨ 正在封存你的高光时刻……');
@@ -1563,7 +1477,22 @@
           scale: 2,
           useCORS: true,
           backgroundColor: '#0E6E6B',
-          logging: false
+          logging: false,
+          onclone: function(clonedDoc) {
+            // 将用户填写的 <input> 转换为普通 <div>，防止部分手机微信浏览器截图时输入框文字被裁剪
+            const inputs = clonedDoc.querySelectorAll('.mini-input');
+            inputs.forEach(inp => {
+              const val = inp.value ? inp.value.trim() : '';
+              if (val) {
+                const badgeDiv = clonedDoc.createElement('div');
+                badgeDiv.style.cssText = 'background:#E4F2EF;border:1.5px solid #0E6E6B;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;color:#0B5855;line-height:1.4;word-break:break-all;';
+                badgeDiv.innerText = '✍️ ' + val;
+                inp.parentNode.replaceChild(badgeDiv, inp);
+              } else {
+                inp.style.display = 'none';
+              }
+            });
+          }
         });
         const dataUrl = canvas.toDataURL('image/png');
         document.getElementById('poster-result-img').src = dataUrl;
@@ -1608,6 +1537,3 @@
   </script>
 </body>
 </html>
-```
-
-I have resolved the syntax errors and restored the missing view switching, blind box weighted draw, storage persistence, and poster export functions in `index.html`. You can now test the cover view, question selection, custom inputs, blind box draw, and friend-share voucher upgrades smoothly.
