@@ -232,26 +232,132 @@
     /* 自定义输入框微调 */
     .mini-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed #7D9693;
-      border-radius: 5px;
-      padding: 4px 7px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.3px dashed #7D9693;
+      border-radius: 6px;
+      padding: 5px 8px;
       font-size: 11px;
       color: #263231;
       outline: none;
+      transition: all 0.2s ease;
     }
     .mini-input:focus {
       border-style: solid;
       border-color: #0E6E6B;
       background: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(14, 110, 107, 0.12);
+    }
+
+    /* 封面页漂浮微动效 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+    .float-card {
+      animation: floatSlow 3.6s ease-in-out infinite;
     }
   </style>
 </head>
 <body>
 
   <div id="app-shell">
-    <!-- ================= 可导出截图的主体手账容器 ================= -->
-    <div id="capture-scrapbook" class="rounded-2xl overflow-hidden border-2 border-[#263231] shadow-xl cream-canvas relative">
+
+    <!-- ================= 视图 A：2026 MEMORY 仪式感封面首页 ================= -->
+    <div id="cover-view" class="rounded-2xl overflow-hidden border-2 border-[#263231] shadow-xl cream-canvas relative min-h-[calc(100vh-88px)] flex flex-col justify-between">
+      
+      <!-- 封面顶部浏览器标题栏 -->
+      <div class="bg-[#0E6E6B] px-3 py-2 flex items-center justify-between border-b border-[#263231]">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#F38B75] border border-[#263231]/50"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#F2C96B] border border-[#263231]/50"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#73C6A8] border border-[#263231]/50"></span>
+          <span class="text-[11px] font-bold text-[#F8F4EA] ml-1.5 tracking-wide">WELCOME_2026_MEMORY.exe</span>
+        </div>
+        <span class="text-[10px] bg-[#F8F4EA]/20 text-white px-2 py-0.5 rounded-full font-y2k">Dr.Evers 爱肤师</span>
+      </div>
+
+      <!-- 封面主体内容区 -->
+      <div class="flex-1 px-4 py-6 flex flex-col items-center justify-center text-center relative">
+        <!-- 四角星与雪花点缀 -->
+        <svg class="w-9 h-9 text-[#E5BA73] absolute left-4 top-6" viewBox="0 0 36 36">
+          <path d="M18 2 L21 14 L33 18 L21 22 L18 34 L15 22 L3 18 L15 14 Z" fill="currentColor" stroke="#263231" stroke-width="1.2"/>
+        </svg>
+        <svg class="w-7 h-7 text-[#0E6E6B] absolute right-5 top-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M16 4 V28 M4 16 H28 M8 8 L24 24 M24 8 L8 24"/>
+        </svg>
+
+        <!-- 品牌冬季雪花 DE 圆形徽章 -->
+        <div class="mb-3 flex flex-col items-center">
+          <svg class="w-20 h-20 drop-shadow-md" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="37" fill="#0E6E6B" stroke="#F8F1E1" stroke-width="3.5"/>
+            <circle cx="40" cy="40" r="31" fill="none" stroke="#F8F1E1" stroke-width="2" stroke-dasharray="18 3 12 2"/>
+            <g stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round">
+              <path d="M21 20 L21 26 M18 23 L24 23 M19 21 L23 25 M23 21 L19 25"/>
+              <path d="M58 55 L58 61 M55 58 L61 58 M56 56 L60 60 M60 56 L56 60"/>
+            </g>
+            <circle cx="32" cy="16" r="1.4" fill="#FFFDF8"/>
+            <circle cx="56" cy="24" r="1.6" fill="#FFFDF8"/>
+            <circle cx="22" cy="54" r="1.5" fill="#FFFDF8"/>
+            <circle cx="46" cy="63" r="1.3" fill="#FFFDF8"/>
+            <path d="M27 29 C23 29 22 33 22 40 C22 47 23 51 27 51 L33 51 C38 51 40 46 40 40 C40 34 38 29 33 29 Z" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M55 30 L45 30 C42 30 41 33 41 40 C41 47 42 50 45 50 L55 50 M42 40 L52 40" fill="none" stroke="#F8F1E1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="mt-1.5 font-y2k font-bold text-xs tracking-widest text-[#0E6E6B] bg-[#DCE8E5] px-3 py-0.5 rounded-full border border-[#0E6E6B]/30">
+            Dr.Evers 爱肤师 · 年度特别企划
+          </span>
+        </div>
+
+        <!-- 封面主视觉大字 -->
+        <h1 class="font-art text-[42px] leading-tight tracking-wide select-none mt-1">
+          <span class="title-2026-teal font-y2k">2026</span><br/>
+          <span class="title-2026-coral">MEMORY LAB</span>
+        </h1>
+        <p class="font-bold text-sm text-[#263231] mt-1 tracking-wider">年度灵魂拷问 & 变美回忆手账</p>
+
+        <!-- 复古手账说明卡片 -->
+        <div class="mt-5 w-full max-w-[340px] y2k-window bg-[#FDFBF7] float-card text-left">
+          <div class="y2k-titlebar">
+            <span class="text-[10px] font-bold text-[#3D5654]">💌 致2026认真生活的你</span>
+            <span class="text-[9px] text-[#5C7573]">_ □ ×</span>
+          </div>
+          <div class="p-3.5 space-y-2.5 bg-gradient-to-b from-[#FDFBF7] to-[#F6EFE2]">
+            <p class="text-xs sm:text-[13px] font-bold text-[#0E6E6B] text-center leading-relaxed">
+              “拾起2026的记忆碎片，开启2027的幸运篇章”
+            </p>
+            <div class="border-t border-dashed border-[#B8CCC8] pt-2 text-[11px] text-[#4A6361] space-y-1.5 leading-relaxed">
+              <div class="flex items-center gap-1.5">
+                <span>🧩</span>
+                <span>回答 <b>5道有梗灵魂拷问</b>（支持自由填写心声）</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span>🎁</span>
+                <span>集齐 5 枚记忆碎片，抽取 <b>爱肤师变美代金券盲盒</b></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span>🎟️</span>
+                <span>最高可抽 <b>60,000₩ 变美代金券</b>，保底人人有份！</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 点击开始主按钮 -->
+        <button type="button" onclick="startMemoryJourney()" class="mt-6 w-full max-w-[300px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#0E6E6B] to-[#178B87] text-white font-bold text-base border-2 border-[#263231] shadow-[4px_5px_0px_#263231] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#263231] transition-all flex items-center justify-center gap-2">
+          <span>✨ 点击开始</span>
+          <span class="text-xs font-normal text-[#DCE8E5]">| 拾起记忆碎片</span>
+        </button>
+
+        <p class="mt-3 text-[10px] text-[#6E8582]">已有 12,840 位爱美星人封存了 2026 高光时刻</p>
+      </div>
+
+      <!-- 封面底部小字 -->
+      <div class="py-2.5 px-4 border-t border-dashed border-[#B8CCC8] text-center text-[11px] text-[#4A6361] bg-[#F4EFE2]">
+        2027，记得把更多的爱留给自己 · Dr.Evers 爱肤师
+      </div>
+    </div>
+
+    <!-- ================= 视图 B：可导出截图的主体手账容器（初始隐藏，点击开始后进入） ================= -->
+    <div id="capture-scrapbook" class="hidden rounded-2xl overflow-hidden border-2 border-[#263231] shadow-xl cream-canvas relative">
       
       <!-- 1. 顶部复古浏览器标签栏 + Dr.Evers 爱肤师品牌徽章 -->
       <div class="bg-[#0E6E6B] px-2.5 pt-2 pb-1.5 flex items-center justify-between border-b border-[#263231]">
@@ -268,11 +374,11 @@
             <span>📅</span>
             <span>2026 memory</span>
           </div>
-          <!-- 次级标签 -->
-          <div class="bg-[#DCE8E5]/90 text-[#263231] text-[10px] font-medium px-2 py-0.5 rounded-t-md border-t border-x border-[#263231]/60 hidden sm:flex items-center gap-1 whitespace-nowrap">
-            <span>❓</span>
-            <span>灵魂拷问</span>
-          </div>
+          <!-- 返回封面按钮标签 -->
+          <button type="button" onclick="backToCover()" class="bg-[#DCE8E5]/90 text-[#263231] text-[10px] font-medium px-2 py-0.5 rounded-t-md border-t border-x border-[#263231]/60 flex items-center gap-1 whitespace-nowrap active:scale-95">
+            <span>🏠</span>
+            <span>封面</span>
+          </button>
         </div>
 
         <!-- 右侧 Dr.Evers 爱肤师冬季雪花DE圆形Logo（连续点击5次可触发运营测试重置） -->
@@ -349,11 +455,11 @@
             <span class="text-[9px] text-[#5C7573] font-mono">_ □ ×</span>
           </div>
           <div class="py-1.5 px-2 text-[11px] sm:text-xs font-bold text-[#263231] flex items-center justify-center gap-1">
-            <span>回答5道年度灵魂拷问</span>
+            <span>回答5道灵魂拷问</span>
             <span class="text-[#0E6E6B]">→</span>
             <span>集齐5枚记忆碎片</span>
             <span class="text-[#E57F63]">→</span>
-            <span>抽取专属变美盲盒</span>
+            <span>抽爱肤师代金券盲盒</span>
             <span>✨</span>
           </div>
         </div>
@@ -365,7 +471,7 @@
         <!-- 隐约地图网格背景层 -->
         <div class="map-grid-bg rounded-xl p-2 border border-[#B8CCC8] space-y-3 relative">
 
-          <!-- ========== Q1: 如果给2026年的自己颁个奖？ ========== -->
+          <!-- ========== Q1: 如果2026年是一场颁奖典礼，你能拿什么奖？ ========== -->
           <section id="card-q1" class="y2k-window">
             <div class="y2k-titlebar">
               <div class="flex items-center gap-1">
@@ -378,13 +484,13 @@
             </div>
             <div class="p-2.5">
               <div class="flex items-center justify-between mb-2">
-                <h2 class="font-bold text-sm text-[#263231]">Q1：如果给2026年的自己颁个奖？</h2>
-                <span class="font-hand text-sm text-[#0E6E6B] -rotate-3 border-b border-[#0E6E6B]">你辛苦啦!</span>
+                <h2 class="font-bold text-sm text-[#263231]">Q1：如果2026年是一场颁奖典礼，你能拿什么奖？</h2>
+                <span class="font-hand text-sm text-[#0E6E6B] -rotate-3 border-b border-[#0E6E6B] flex-shrink-0 ml-1">你辛苦啦!</span>
               </div>
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-start gap-2.5">
                 <!-- 左侧金牌徽章插画 -->
-                <div class="flex-shrink-0 flex flex-col items-center">
-                  <svg class="w-14 h-16 drop-shadow-xs" viewBox="0 0 64 76">
+                <div class="flex-shrink-0 flex flex-col items-center pt-2">
+                  <svg class="w-13 h-15 drop-shadow-xs" viewBox="0 0 64 76">
                     <path d="M22 44 L16 70 L26 63 L32 70 L32 44 Z" fill="#F39B82" stroke="#263231" stroke-width="1.5"/>
                     <path d="M42 44 L48 70 L38 63 L32 70 L32 44 Z" fill="#73C6A8" stroke="#263231" stroke-width="1.5"/>
                     <circle cx="32" cy="28" r="21" fill="#F7D58B" stroke="#263231" stroke-width="1.8"/>
@@ -392,27 +498,37 @@
                     <path d="M32 16 L35.5 23.5 L43.5 24.5 L37.8 30 L39.2 38 L32 34 L24.8 38 L26.2 30 L20.5 24.5 L28.5 23.5 Z" fill="#E5BA73" stroke="#263231" stroke-width="1.2"/>
                   </svg>
                 </div>
-                <!-- 右侧奖项多选一 -->
+                <!-- 右侧奖项四选一 + 显眼自定义栏 -->
                 <div class="flex-1 space-y-1.5">
-                  <button type="button" onclick="answerQuestion(1, '最强熬夜自愈奖', this)" class="choice-chip q1-opt">
-                    <span class="opt-box">☐</span>
-                    <span>最强熬夜自愈奖（黑眼圈但精神）</span>
+                  <button type="button" onclick="answerQuestion(1, '最佳牛马奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">🏆</span>
+                    <span>最佳牛马奖（起得比鸡早，睡得比狗晚）</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(1, '假装情绪稳定奖', this)" class="choice-chip q1-opt">
-                    <span class="opt-box">☐</span>
-                    <span>假装情绪稳定奖（内心已演完一万集）</span>
+                  <button type="button" onclick="answerQuestion(1, '奥斯卡情绪稳定奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">🎭</span>
+                    <span>奥斯卡情绪稳定奖（表面微笑，内心狂风暴雨）</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(1, '努力爱自己奖', this)" class="choice-chip q1-opt">
-                    <span class="opt-box">☐</span>
-                    <span>努力爱自己奖（有好好护肤和吃饭！）</span>
+                  <button type="button" onclick="answerQuestion(1, '国家级散财童子奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">💸</span>
+                    <span>国家级散财童子奖（钱没了，但快乐过）</span>
                   </button>
-                  <input type="text" id="custom-q1" oninput="handleCustomInput(1, this.value)" placeholder="✏️ 或输入你的专属奖项名称..." class="mini-input" />
+                  <button type="button" onclick="answerQuestion(1, '人间清醒变美奖', this)" class="choice-chip q1-opt">
+                    <span class="opt-box">💅</span>
+                    <span>人间清醒变美奖（生活可以乱，自己不能丑）</span>
+                  </button>
+                  <!-- 显眼自定义填写区 -->
+                  <div class="pt-1">
+                    <div class="text-[10px] font-bold text-[#0E6E6B] mb-0.5 flex items-center gap-1">
+                      <span>✍️ 没有符合的选项？点下方自定义填写：</span>
+                    </div>
+                    <input type="text" id="custom-q1" oninput="handleCustomInput(1, this.value)" placeholder="✏️ 请为自己颁发一个独一无二的奖项……" class="mini-input" />
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- ========== Q2: 今年对自己说得最多的一句话是？ ========== -->
+          <!-- ========== Q2: 2026年，你的嘴替是哪一句？ ========== -->
           <section id="card-q2" class="y2k-window">
             <div class="y2k-titlebar">
               <div class="flex items-center gap-1.5">
@@ -421,43 +537,53 @@
               <span id="status-q2" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
             </div>
             <div class="p-2.5 bg-[#F5F9F8]">
-              <h2 class="font-bold text-sm text-[#263231] mb-2">Q2：今年对自己说得最多的一句话是？</h2>
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q2：2026年，你的嘴替是哪一句？</h2>
               <div class="flex items-start gap-2">
                 <!-- 头像气泡 -->
                 <div class="w-9 h-9 rounded-full bg-[#DCE8E5] border border-[#4A6361] flex items-center justify-center text-base flex-shrink-0 mt-0.5">
                   🫧
                 </div>
                 <div class="flex-1 space-y-1.5">
-                  <button type="button" onclick="answerQuestion(2, '“算了，先睡一觉”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
-                    <span class="opt-box">💭</span>
-                    <span>“算了，天大的事明天睡醒再说”</span>
+                  <button type="button" onclick="answerQuestion(2, '“算了，跟我有什么关系。”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">😇</span>
+                    <span>“算了，跟我有什么关系。”</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(2, '“今晚一定不熬夜了”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                  <button type="button" onclick="answerQuestion(2, '“赚钱是为了生活，不是为了活着赚钱。”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">💰</span>
+                    <span>“赚钱是为了生活，不是为了活着赚钱。”</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(2, '“今晚一定早睡！”（凌晨两点发布）', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
                     <span class="opt-box">🌙</span>
-                    <span>“今晚11点一定放下手机睡觉！（第108次）”</span>
+                    <span>“今晚一定早睡！”（凌晨两点发布）</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(2, '“开心最重要，爱自己”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
-                    <span class="opt-box">🌷</span>
-                    <span>“没关系，我已经做得超级棒了”</span>
+                  <button type="button" onclick="answerQuestion(2, '“买都买了，开心最重要。”', this)" class="choice-chip q2-opt !rounded-2xl !rounded-tl-xs">
+                    <span class="opt-box">🛍️</span>
+                    <span>“买都买了，开心最重要。”</span>
                   </button>
-                  <input type="text" id="custom-q2" oninput="handleCustomInput(2, this.value)" placeholder="✏️ 写下你的2026年度口头禅..." class="mini-input" />
+                  <!-- 显眼自定义填写区 -->
+                  <div class="pt-1">
+                    <div class="text-[10px] font-bold text-[#0E6E6B] mb-0.5">
+                      <span>✍️ 没有符合的选项？点下方自己写：</span>
+                    </div>
+                    <input type="text" id="custom-q2" oninput="handleCustomInput(2, this.value)" placeholder="✏️ 输入你的年度经典语录……" class="mini-input" />
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- ========== Q3: 2026年，哪一个瞬间让你觉得“人间值得”？ ========== -->
+          <!-- ========== Q3: 2026年，哪个瞬间让你觉得人间值得？ ========== -->
           <section id="card-q3" class="y2k-window">
             <div class="y2k-titlebar">
               <span class="text-[10px] font-bold text-[#3D5654]">📷 WORTH_IT_MOMENT.jpg</span>
               <span id="status-q3" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
             </div>
             <div class="p-2.5">
-              <h2 class="font-bold text-sm text-[#263231] mb-2">Q3：2026年，哪一个瞬间让你觉得“人间值得”？</h2>
-              <div class="grid grid-cols-12 gap-2.5 items-center">
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q3：2026年，哪个瞬间让你觉得人间值得？</h2>
+              <div class="grid grid-cols-12 gap-2.5 items-start">
                 <!-- 左侧拍立得相框（支持点击上传手机照片） -->
-                <div class="col-span-5 relative pt-1">
-                  <div class="washi-tape -top-1 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                <div class="col-span-5 relative pt-2">
+                  <div class="washi-tape -top-0.5 left-1/2 -translate-x-1/2 -rotate-3"></div>
                   <div class="polaroid-frame -rotate-2">
                     <div onclick="document.getElementById('q3-photo-upload').click()" class="w-full aspect-square bg-[#F4E6D4] rounded-xs overflow-hidden relative cursor-pointer group">
                       <img id="q3-polaroid-img" src="" alt="2026人间值得瞬间" class="w-full h-full object-cover" />
@@ -465,33 +591,42 @@
                         点击传你的照片 📷
                       </div>
                     </div>
-                    <!-- 右下角双爱心贴纸 -->
                     <div class="absolute bottom-1 right-1.5 text-xs">💕</div>
                   </div>
                   <input type="file" id="q3-photo-upload" accept="image/*" class="hidden" onchange="handlePolaroidUpload(event)" />
                 </div>
 
-                <!-- 右侧选项 -->
+                <!-- 右侧四选一 + 自定义 -->
                 <div class="col-span-7 space-y-1.5">
-                  <button type="button" onclick="answerQuestion(3, '偶遇橘子海日落与晚风', this)" class="choice-chip q3-opt">
-                    <span class="opt-box">🌅</span>
-                    <span>下班路上偶遇绝美日落与温柔晚风</span>
+                  <button type="button" onclick="answerQuestion(3, '睡到自然醒，发现今天不用上班', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">🛏️</span>
+                    <span>睡到自然醒，发现今天居然不用上班。</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(3, '皮肤透亮素颜发光的早晨', this)" class="choice-chip q3-opt">
-                    <span class="opt-box">✨</span>
-                    <span>照镜子发现皮肤透亮、状态超在线的瞬间</span>
+                  <button type="button" onclick="answerQuestion(3, '工资到账的那一刻，世界充满爱', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">💳</span>
+                    <span>工资到账的那一刻，突然觉得世界充满了爱。</span>
                   </button>
-                  <button type="button" onclick="answerQuestion(3, '和好朋友吃顿热气腾腾的饭', this)" class="choice-chip q3-opt">
+                  <button type="button" onclick="answerQuestion(3, '某天照镜子发现自己还挺好看的', this)" class="choice-chip q3-opt">
+                    <span class="opt-box">🪞</span>
+                    <span>某天照镜子，突然发现自己还挺好看的。</span>
+                  </button>
+                  <button type="button" onclick="answerQuestion(3, '和喜欢的人吃喝大笑忘记烦恼', this)" class="choice-chip q3-opt">
                     <span class="opt-box">🍲</span>
-                    <span>和喜欢的人一起大笑、被爱包围的时刻</span>
+                    <span>和喜欢的人吃吃喝喝，笑到忘记所有烦恼。</span>
                   </button>
-                  <input type="text" id="custom-q3" oninput="handleCustomInput(3, this.value)" placeholder="✏️ 记录你的独家高光瞬间..." class="mini-input" />
                 </div>
+              </div>
+              <!-- 底部整宽自定义填写区 -->
+              <div class="mt-2 pt-1.5 border-t border-dashed border-[#DCE8E5]">
+                <div class="text-[10px] font-bold text-[#0E6E6B] mb-0.5">
+                  <span>✍️ 还有更难忘的瞬间？点下方自定义填写：</span>
+                </div>
+                <input type="text" id="custom-q3" oninput="handleCustomInput(3, this.value)" placeholder="✏️ 偷偷收藏一个只属于你的幸福瞬间……" class="mini-input" />
               </div>
             </div>
           </section>
 
-          <!-- ========== Q4: 过去这一年，皮肤和身体最想对你吐槽什么？ ========== -->
+          <!-- ========== Q4: 如果你的身体和皮肤有微信，它们会给你发什么消息？ ========== -->
           <section id="card-q4" class="spiral-note p-3 pt-4 mt-2">
             <!-- 顶部和纸胶带 -->
             <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-1"></div>
@@ -506,84 +641,104 @@
             </div>
 
             <div class="flex items-center justify-between mb-2">
-              <h2 class="font-bold text-sm text-[#263231]">Q4：过去这一年，皮肤和身体最想对你吐槽什么？</h2>
+              <h2 class="font-bold text-sm text-[#263231]">Q4：如果你的身体和皮肤有微信，它们会给你发什么消息？</h2>
               <span id="status-q4" class="text-[10px] font-bold text-[#E57F63] flex-shrink-0 ml-1">未解锁</span>
             </div>
 
             <div class="space-y-1.5 relative z-10">
-              <button type="button" onclick="answerQuestion(4, '“谢谢你终于舍得敷面膜了！”', this)" class="choice-chip q4-opt">
+              <button type="button" onclick="answerQuestion(4, '黑眼圈：“你好，续租一年是吗？”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">🐼</span>
+                <span>黑眼圈：“你好，续租一年是吗？”</span>
+              </button>
+              <button type="button" onclick="answerQuestion(4, '皮肤：“买护肤品的速度能跟上熬夜吗？”', this)" class="choice-chip q4-opt">
                 <span class="opt-box">🧴</span>
-                <span>“谢谢你今年终于舍得好好护理我了！”</span>
+                <span>皮肤：“你买护肤品的速度，能不能跟上你熬夜的速度？”</span>
               </button>
-              <button type="button" onclick="answerQuestion(4, '“别熬啦，本皮肤要抗议啦！”', this)" class="choice-chip q4-opt">
-                <span class="opt-box">🩹</span>
-                <span>“求求别熬夜刷手机啦，我要长小情绪了！”</span>
+              <button type="button" onclick="answerQuestion(4, '颈椎：“再低头玩手机就要申请离职了。”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">🦴</span>
+                <span>颈椎：“再低头玩手机，我就要申请离职了。”</span>
               </button>
-              <button type="button" onclick="answerQuestion(4, '“多喝水少吃甜，我会更发光~”', this)" class="choice-chip q4-opt">
-                <span class="opt-box">💧</span>
-                <span>“奶茶少喝半杯，多补水我会更透亮哦~”</span>
+              <button type="button" onclick="answerQuestion(4, '身体：“今年辛苦啦，明年对我好一点。”', this)" class="choice-chip q4-opt">
+                <span class="opt-box">💖</span>
+                <span>身体：“今年辛苦啦，明年记得对我好一点。”</span>
               </button>
-              <input type="text" id="custom-q4" oninput="handleCustomInput(4, this.value)" placeholder="✏️ 替你的皮肤说句悄悄话..." class="mini-input" />
+              <!-- 显眼自定义填写区 -->
+              <div class="pt-1">
+                <div class="text-[10px] font-bold text-[#9C3E25] mb-0.5">
+                  <span>✍️ 没有符合的选项？点下方替身体发声：</span>
+                </div>
+                <input type="text" id="custom-q4" oninput="handleCustomInput(4, this.value)" placeholder="✏️ 你觉得身体最想对你吐槽什么？" class="mini-input" />
+              </div>
             </div>
           </section>
 
-          <!-- ========== Q5: 给2026的回忆拍张照片，背景音乐会是？ ========== -->
+          <!-- ========== Q5: 如果2026年是一部电影，它的主题曲叫什么？ ========== -->
           <section id="card-q5" class="y2k-window">
             <div class="y2k-titlebar">
-              <span class="text-[10px] font-bold text-[#3D5654]">🎵 MEMORY_BGM_PLAYER.mp3</span>
+              <span class="text-[10px] font-bold text-[#3D5654]">🎵 MOVIE_THEME_2026.mp3</span>
               <span id="status-q5" class="text-[10px] font-bold text-[#0E6E6B]">未解锁</span>
             </div>
             <div class="p-2.5 bg-[#EFF5F3]">
-              <h2 class="font-bold text-sm text-[#263231] mb-2">Q5：给2026的回忆拍张照片，背景音乐会是？</h2>
+              <h2 class="font-bold text-sm text-[#263231] mb-2">Q5：如果2026年是一部电影，它的主题曲叫什么？</h2>
               <div class="grid grid-cols-12 gap-2 items-center">
                 <!-- 左侧复古磁带插画（选中后磁带轴会转动并播放轻柔音效） -->
-                <div class="col-span-5 flex flex-col items-center">
+                <div class="col-span-4 flex flex-col items-center">
                   <div class="w-full bg-[#92C2BC] border-2 border-[#263231] rounded-lg p-1.5 shadow-xs">
-                    <div class="bg-[#FDFBF7] border border-[#263231] rounded-xs px-1.5 py-1 flex items-center justify-between">
-                      <svg id="cassette-reel-left" class="w-6 h-6 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <div class="bg-[#FDFBF7] border border-[#263231] rounded-xs px-1 py-1 flex items-center justify-between">
+                      <svg id="cassette-reel-left" class="w-5 h-5 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="9"/>
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21"/>
                       </svg>
-                      <div class="h-3 flex-1 mx-1 bg-[#4A3B32] rounded-xs"></div>
-                      <svg id="cassette-reel-right" class="w-6 h-6 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <div class="h-2.5 flex-1 mx-0.5 bg-[#4A3B32] rounded-xs"></div>
+                      <svg id="cassette-reel-right" class="w-5 h-5 text-[#263231]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="9"/>
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21"/>
                       </svg>
                     </div>
-                    <div class="mt-1.5 h-2 bg-[#4A6361] rounded-xs w-4/5 mx-auto"></div>
+                    <div class="mt-1 h-1.5 bg-[#4A6361] rounded-xs w-4/5 mx-auto"></div>
                   </div>
-                  <!-- 迷你播放器进度条 -->
-                  <div class="w-full flex items-center justify-between text-[10px] text-[#0E6E6B] font-bold mt-1.5 px-1">
+                  <div class="w-full flex items-center justify-between text-[9px] text-[#0E6E6B] font-bold mt-1 px-0.5">
                     <span>⏮</span>
-                    <span id="bgm-status-label">点击选曲 ▶</span>
+                    <span id="bgm-status-label">选曲播放 ▶</span>
                     <span>⏭</span>
                   </div>
                 </div>
 
-                <!-- 右侧三首BGM选项 -->
-                <div class="col-span-7 space-y-1.5">
-                  <button type="button" onclick="selectBGM('欢快自由的轻快BGM', 0, this)" class="choice-chip q5-opt">
-                    <span class="opt-box">🎶</span>
-                    <span>欢快自由的BGM（元气满满向前冲）</span>
+                <!-- 右侧四首电影主题曲选项 -->
+                <div class="col-span-8 space-y-1.5">
+                  <button type="button" onclick="selectBGM('《生活虐我千百遍，我待生活如初恋》', 0, this)" class="choice-chip q5-opt">
+                    <span class="opt-box">🎸</span>
+                    <span>《生活虐我千百遍，我待生活如初恋》</span>
                   </button>
-                  <button type="button" onclick="selectBGM('温柔治愈单曲循环', 1, this)" class="choice-chip q5-opt">
+                  <button type="button" onclick="selectBGM('《我的人生虽然乱七八糟，但我可可爱爱》', 0, this)" class="choice-chip q5-opt">
                     <span class="opt-box">🎹</span>
-                    <span>治愈单曲循环（松弛感午后阳光）</span>
+                    <span>《我的人生虽然乱七八糟，但我可可爱爱》</span>
                   </button>
-                  <button type="button" onclick="selectBGM('偶尔emo的深夜旋律', 2, this)" class="choice-chip q5-opt">
+                  <button type="button" onclick="selectBGM('《白天人间清醒，晚上偷偷破防》', 2, this)" class="choice-chip q5-opt">
                     <span class="opt-box">🎧</span>
-                    <span>偶尔emo的深夜旋律（允许自己脆弱一下）</span>
+                    <span>《白天人间清醒，晚上偷偷破防》</span>
+                  </button>
+                  <button type="button" onclick="selectBGM('《人生没有标准答案，开心就好》', 1, this)" class="choice-chip q5-opt">
+                    <span class="opt-box">🎶</span>
+                    <span>《人生没有标准答案，开心就好》</span>
                   </button>
                 </div>
+              </div>
+              <!-- 底部自定义主题曲输入框 -->
+              <div class="mt-2 pt-1.5 border-t border-dashed border-[#B8CCC8]">
+                <div class="text-[10px] font-bold text-[#0E6E6B] mb-0.5">
+                  <span>✍️ 没有符合的歌名？点下方自己命名：</span>
+                </div>
+                <input type="text" id="custom-q5" oninput="handleCustomMovieSong(this.value)" placeholder="✏️ 为你的2026年创作一首专属主题曲……" class="mini-input" />
               </div>
             </div>
           </section>
 
         </div>
 
-        <!-- 5. 记忆碎片收集器 + 抽取专属爱肤师变美盲盒区 -->
+        <!-- 5. 记忆碎片收集器 + 抽取专属爱肤师变美代金券盲盒区 -->
         <div class="grid grid-cols-12 gap-2.5 items-stretch pt-1">
           
           <!-- 左侧 7列：5枚记忆碎片收集盒 -->
@@ -597,12 +752,12 @@
                 <!-- 碎片1：金色颁奖星 -->
                 <div id="frag-1" class="fragment-slot locked flex flex-col items-center">
                   <div class="w-9 h-9 rounded-lg bg-[#FFF8E6] border border-[#E5BA73] flex items-center justify-center text-lg shadow-2xs">⭐</div>
-                  <span class="text-[9px] text-[#5C7573] mt-0.5">荣誉星</span>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">颁奖星</span>
                 </div>
                 <!-- 碎片2：粉红心动心 -->
                 <div id="frag-2" class="fragment-slot locked flex flex-col items-center">
                   <div class="w-9 h-9 rounded-lg bg-[#FFF0EC] border border-[#F39B82] flex items-center justify-center text-lg shadow-2xs">💖</div>
-                  <span class="text-[9px] text-[#5C7573] mt-0.5">心动心</span>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">嘴替心</span>
                 </div>
                 <!-- 碎片3：治愈甜点 -->
                 <div id="frag-3" class="fragment-slot locked flex flex-col items-center">
@@ -612,12 +767,12 @@
                 <!-- 碎片4：修护创可贴 -->
                 <div id="frag-4" class="fragment-slot locked flex flex-col items-center">
                   <div class="w-9 h-9 rounded-lg bg-[#F9EFE4] border border-[#CFA67E] flex items-center justify-center text-lg shadow-2xs">🩹</div>
-                  <span class="text-[9px] text-[#5C7573] mt-0.5">自愈力</span>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">护体贴</span>
                 </div>
                 <!-- 碎片5：爱肤精华瓶 -->
                 <div id="frag-5" class="fragment-slot locked flex flex-col items-center">
                   <div class="w-9 h-9 rounded-lg bg-[#E6F3F1] border border-[#0E6E6B] flex items-center justify-center text-lg shadow-2xs">🧴</div>
-                  <span class="text-[9px] text-[#5C7573] mt-0.5">发光瓶</span>
+                  <span class="text-[9px] text-[#5C7573] mt-0.5">主题曲</span>
                 </div>
               </div>
 
@@ -629,12 +784,12 @@
             </div>
           </div>
 
-          <!-- 右侧 5列：Dr.Evers 专属变美盲盒 -->
+          <!-- 右侧 5列：Dr.Evers 专属变美代金券盲盒 -->
           <div class="col-span-5 y2k-window bg-[#EBF3F1] flex flex-col justify-between p-2 text-center relative">
             <div class="flex-1 flex flex-col items-center justify-center">
               <!-- 盲盒立体礼盒 SVG -->
               <div id="blindbox-graphic" class="relative my-1">
-                <svg class="w-20 h-20 mx-auto drop-shadow" viewBox="0 0 90 90">
+                <svg class="w-18 h-18 mx-auto drop-shadow" viewBox="0 0 90 90">
                   <!-- 盒子主体 -->
                   <polygon points="18,36 45,48 45,82 18,70" fill="#FDF8EE" stroke="#263231" stroke-width="1.6"/>
                   <polygon points="72,36 45,48 45,82 72,70" fill="#DCE8E5" stroke="#263231" stroke-width="1.6"/>
@@ -648,10 +803,11 @@
                   <text x="31" y="61" font-size="8" font-weight="bold" fill="#0E6E6B" transform="rotate(22 31 61)">Dr.Evers</text>
                 </svg>
               </div>
-              <!-- 中奖后在手账主画面永久展示的专属礼券贴纸 -->
+              <!-- 中奖后在手账主画面永久展示的专属代金券贴纸 -->
               <div id="blindbox-result-badge" class="hidden w-full bg-[#FFF7E6] border border-[#E5BA73] rounded-md px-1.5 py-1 text-center mb-1 shadow-2xs">
-                <div id="badge-rank-line" class="text-[9px] font-bold text-[#8A5A19] leading-tight">已锁定 · 一等奖</div>
-                <div id="badge-prize-name" class="text-[11px] font-black text-[#0E6E6B] leading-tight mt-0.5">丽珠兰 1cc</div>
+                <div id="badge-rank-line" class="text-[9px] font-bold text-[#8A5A19] leading-tight">已锁定 · 五等奖</div>
+                <div id="badge-prize-name" class="text-[11px] font-black text-[#0E6E6B] leading-tight mt-0.5">1,000₩ 代金券</div>
+                <div id="badge-min-spend" class="text-[8px] font-bold text-[#9C3E25] leading-tight">满 20,000₩ 可用</div>
                 <div id="badge-code-line" class="text-[8px] font-mono text-[#5C7573] mt-0.5">NO.DE2026-8888</div>
               </div>
             </div>
@@ -706,8 +862,8 @@
       <div class="h-3"></div>
     </div>
 
-    <!-- ================= 底部微信服务号双按钮操作栏 ================= -->
-    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#E8F1EF]/95 backdrop-blur-md border-t-2 border-[#0E6E6B] px-3 py-2.5 flex items-center justify-around z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
+    <!-- ================= 底部微信服务号双按钮操作栏（进入答题后显示） ================= -->
+    <div id="bottom-action-bar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#E8F1EF]/95 backdrop-blur-md border-t-2 border-[#0E6E6B] px-3 py-2.5 items-center justify-around z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
       <button type="button" onclick="generateScrapbookPoster()" class="flex-1 py-2 text-center font-bold text-sm text-[#263231] hover:text-[#0E6E6B] active:scale-95 transition">
         【生成我的手账】
       </button>
@@ -717,39 +873,64 @@
       </button>
     </div>
 
-    <!-- ================= 弹窗1：爱肤师专属变美盲盒开箱结果（每账号限抽一次凭证） ================= -->
+    <!-- ================= 弹窗1：爱肤师专属变美代金券盲盒结果（每账号限抽一次凭证） ================= -->
     <div id="blindbox-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
       <div class="y2k-window max-w-[350px] w-full bg-[#FDFBF7] overflow-hidden">
         <div class="y2k-titlebar !bg-[#0E6E6B] !text-white">
-          <span class="text-xs font-bold">🎁 Dr.Evers 爱肤师 · 专属变美盲盒凭证</span>
+          <span class="text-xs font-bold">🎁 Dr.Evers 爱肤师 · 变美代金券盲盒</span>
           <button type="button" onclick="closeModal('blindbox-modal')" class="w-6 h-6 rounded-full bg-white/20 text-white text-xs font-bold">✕</button>
         </div>
         <div class="p-4 text-center cream-canvas">
           <div id="prize-emoji" class="text-5xl mb-1.5">✨</div>
           <span id="prize-rank-tag" class="inline-block bg-[#FCE7C8] border border-[#E5BA73] text-[#8A5A19] text-[11px] font-bold px-3 py-0.5 rounded-full mb-1">
-            五等奖 · 人人有份礼遇
+            五等奖 · 人人有份保底礼
           </span>
-          <h3 id="prize-title" class="font-art text-2xl text-[#263231] mt-1">舒缓镇静面膜 1片</h3>
+          <h3 id="prize-title" class="font-art text-2xl text-[#263231] mt-1">1,000₩ 变美代金券</h3>
+          <div id="prize-min-spend-pill" class="mt-1 inline-block bg-[#E4F2EF] text-[#0E6E6B] border border-[#0E6E6B]/30 text-xs font-bold px-3 py-0.5 rounded-md">
+            使用门槛：消费满 20,000₩ 可抵扣
+          </div>
           <p id="prize-desc" class="text-xs text-[#4A6361] leading-relaxed mt-2 bg-white/90 p-2.5 rounded-lg border border-[#B8CCC8]">
             致努力发光的你：每一次认真护肤都是对自己的温柔偏爱，2027 愿你的肌肤水润透亮！
           </p>
 
           <!-- 唯一防伪核销卡券 -->
           <div id="prize-voucher-box" class="mt-3 bg-[#FFF8EB] border-2 border-dashed border-[#E5BA73] rounded-xl p-2.5 relative">
-            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师官方兑奖凭证（限领1次）</div>
-            <div id="prize-perk" class="text-sm font-black text-[#0E6E6B] mt-0.5">舒缓镇静面膜 1片</div>
+            <div class="text-[10px] text-[#8A5A19] font-bold">Dr.Evers 爱肤师官方代金券凭证（限领1次）</div>
+            <div id="prize-perk" class="text-sm font-black text-[#0E6E6B] mt-0.5">1,000₩ 代金券（满 20,000₩ 可用）</div>
             <div class="mt-1.5 inline-block bg-white border border-[#D4BC94] rounded-md px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#263231]">
               核销码：<span id="prize-verify-code" class="text-[#E57F63]">DE2026-0000</span>
             </div>
-            <div id="prize-draw-time" class="text-[9px] text-[#7A6A53] mt-1">已绑定当前微信设备 · 凭手账长图联系专属爱肤师核销</div>
+            <div id="prize-draw-time" class="text-[9px] text-[#7A6A53] mt-1">已绑定当前设备 · 凭手账长图联系专属爱肤师核销</div>
           </div>
 
-          <div class="mt-4 flex gap-2">
+          <!-- 分享好友阶梯升级代金券模块 -->
+          <div id="upgrade-mission-box" class="mt-2.5 bg-[#EBF3F1] border border-[#0E6E6B]/35 rounded-xl p-2.5 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[#0E6E6B]">🚀 分享好友 · 阶梯升级代金券</span>
+              <span id="upgrade-progress-badge" class="text-[10px] font-bold bg-white text-[#0E6E6B] px-2 py-0.5 rounded-full border border-[#0E6E6B]/25">0 / 5 人</span>
+            </div>
+            <p id="upgrade-rule-desc" class="text-[11px] text-[#263231] mt-1 leading-snug">
+              当前为 <b>五等奖 (1,000₩)</b>，再分享给 <b>5</b> 位好友即可升级为 <b>四等奖 (10,000₩)</b>！
+            </p>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#B8CCC8] mt-1.5">
+              <div id="upgrade-progress-bar" class="h-full bg-gradient-to-r from-[#0E6E6B] to-[#F39B82] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <span class="text-[9px] text-[#5C7573] leading-tight flex-1">
+                * 阶梯规则：5→4等(5人) / 4→3等(8人) / 3→2等(12人)，一等奖60,000₩不参与分享升级
+              </span>
+              <button type="button" id="btn-share-upgrade" onclick="triggerShareForUpgrade()" class="px-2.5 py-1.5 rounded-lg bg-[#E57F63] text-white font-bold text-[11px] shadow-2xs active:scale-95 whitespace-nowrap">
+                📤 分享好友+1
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 flex gap-2">
             <button type="button" onclick="closeModal('blindbox-modal')" class="flex-1 py-2 rounded-lg bg-[#E8F1EF] border border-[#0E6E6B] text-[#0E6E6B] font-bold text-xs active:scale-95">
               返回手账页面
             </button>
             <button type="button" onclick="confirmBlindBoxToScrapbook()" class="flex-[1.5] py-2 rounded-lg bg-[#0E6E6B] text-white font-bold text-xs shadow active:scale-95">
-              生成带核销码的手账长图 ✨
+              生成带代金券的手账长图 ✨
             </button>
           </div>
         </div>
@@ -768,7 +949,7 @@
         </div>
         <div class="mt-2.5 w-full bg-[#E8F1EF] border border-[#0E6E6B]/30 rounded-xl py-2 px-3 text-center">
           <p class="text-xs font-bold text-[#0E6E6B]">👆 长按上方图片保存到手机相册</p>
-          <p class="text-[10px] text-[#4A6361] mt-0.5">发朋友圈晒出你的2026灵魂拷问 & 爱肤师盲盒</p>
+          <p class="text-[10px] text-[#4A6361] mt-0.5">发朋友圈晒出你的2026灵魂拷问 & 爱肤师代金券盲盒</p>
         </div>
       </div>
     </div>
@@ -790,76 +971,127 @@
     </div>
 
     <!-- 轻量提示 Toast -->
-    <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 bg-[#263231]/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+    <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 bg-[#263231]/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300 max-w-[90vw] text-center">
       提示
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 【运营后台配置区】Dr.Evers 爱肤师盲盒奖项与阶梯概率权重（总和建议为 100）
-    // 修改 weight 数值即可实时调整中奖概率，系统保证 100% 必中其一
+    // 【后台保密配置区】Dr.Evers 爱肤师韩元代金券盲盒与阶梯概率（前端界面绝不展示概率数字）
+    // 一等奖 60,000₩ 设定 0.0001% 百万分之一极罕概率；五等奖 60.9999% 保证人人有份必中
+    // 分享升级规则：5等->4等(5人)、4等->3等(8人)、3等->2等(12人)，2等封顶，1等不可通过分享升级
     // =========================================================================
     const PRIZE_CONFIG = [
       {
         id: 'prize_1',
+        level: 1,
         rank: '一等奖',
-        tierTag: 'SSR 传说锦鲤 · 1% 极罕概率',
-        name: '丽珠兰 1cc',
-        weight: 1, // 1% 概率（最难中）
+        tierTag: 'SSR 传说锦鲤 · 至尊礼遇',
+        voucherAmount: '60,000₩',
+        minSpend: '500,000₩',
+        name: '60,000₩ 变美代金券',
+        minSpendText: '消费满 500,000₩ 可抵扣',
+        weight: 0.0001, // 百万分之一极罕概率（前端不展示）
+        shareNeedForNext: null, // 一等奖不参与分享升级
+        nextPrizeId: null,
         emoji: '👑',
         badgeBg: '#FFF3D1',
         badgeBorder: '#D49B2A',
-        desc: '欧气爆棚！你是万里挑一的年度超级锦鲤！2027 年 Dr.Evers 爱肤师为你送上高阶水光修护能量，素颜也自带清透高光！'
+        desc: '欧气爆棚！你是万中无一的年度超级锦鲤！2027 年 Dr.Evers 爱肤师为你奉上 60,000₩ 至尊变美礼金，新年素颜也自带清透高光！'
       },
       {
         id: 'prize_2',
+        level: 2,
         rank: '二等奖',
-        tierTag: 'SR 闪耀惊喜 · 4% 稀有概率',
-        name: '韩国产除皱针',
-        weight: 4, // 4% 概率（第二难中）
+        tierTag: 'SR 闪耀惊喜 · 升级封顶礼遇',
+        voucherAmount: '30,000₩',
+        minSpend: '400,000₩',
+        name: '30,000₩ 变美代金券',
+        minSpendText: '消费满 400,000₩ 可抵扣',
+        weight: 4,
+        shareNeedForNext: null, // 二等奖已是分享升级最高等级，不可升至一等奖
+        nextPrizeId: null,
         emoji: '💎',
         badgeBg: '#FFEAE3',
         badgeBorder: '#E57F63',
-        desc: '太幸运啦！告别表情纹与疲惫感，2027 年把笑容留给快乐，把精致与紧致交给 Dr.Evers 爱肤师！'
+        desc: '太幸运啦！你已拥有 30,000₩ 专属护肤基金（分享升级最高档位），2027 年把精致与水光交给 Dr.Evers 爱肤师！'
       },
       {
         id: 'prize_3',
+        level: 3,
         rank: '三等奖',
-        tierTag: 'R 元气焕肤 · 15% 概率',
-        name: '小气泡深层清洁',
-        weight: 15, // 15% 概率
+        tierTag: 'R 元气焕肤 · 幸运好礼',
+        voucherAmount: '20,000₩',
+        minSpend: '300,000₩',
+        name: '20,000₩ 变美代金券',
+        minSpendText: '消费满 300,000₩ 可抵扣',
+        weight: 10,
+        shareNeedForNext: 12, // 三等奖升二等奖需再分享 12 位好友
+        nextPrizeId: 'prize_2',
         emoji: '🫧',
         badgeBg: '#E3F3F0',
         badgeBorder: '#0E6E6B',
-        desc: '清走 2026 的毛孔负担与灰尘，让每一个毛孔大口呼吸，2027 年清清爽爽开启发光每一天！'
+        desc: '手气超赞！20,000₩ 焕肤基金已到账，再邀请 12 位好友即可升级至二等奖 30,000₩ 代金券！'
       },
       {
         id: 'prize_4',
+        level: 4,
         rank: '四等奖',
-        tierTag: 'N+ 宠粉礼遇 · 30% 概率',
-        name: '局部紧致针',
-        weight: 30, // 30% 概率
+        tierTag: 'N+ 宠粉礼遇 · 贴心加码',
+        voucherAmount: '10,000₩',
+        minSpend: '150,000₩',
+        name: '10,000₩ 变美代金券',
+        minSpendText: '消费满 150,000₩ 可抵扣',
+        weight: 25,
+        shareNeedForNext: 8, // 四等奖升三等奖需再分享 8 位好友
+        nextPrizeId: 'prize_3',
         emoji: '🌷',
         badgeBg: '#EBF5F2',
         badgeBorder: '#6BA89E',
-        desc: '细节处的精致最动人！Dr.Evers 爱肤师陪你稳稳拿捏清晰轮廓线，2027 每一面都上镜！'
+        desc: '细节处的温柔偏爱最动人！10,000₩ 变美抵扣券已锁定，再邀请 8 位好友即可升级至三等奖 20,000₩ 代金券！'
       },
       {
         id: 'prize_5',
-        rank: '五等奖',
+        level: 5,
+        rank: '五等奖（保底）',
         tierTag: 'N 暖心守护 · 人人有份',
-        name: '舒缓镇静面膜 1片',
-        weight: 50, // 50% 概率（保底必中）
+        voucherAmount: '1,000₩',
+        minSpend: '20,000₩',
+        name: '1,000₩ 变美代金券',
+        minSpendText: '消费满 20,000₩ 可抵扣',
+        weight: 60.9999, // 保证 100% 人人有份（前端不展示）
+        shareNeedForNext: 5, // 五等奖升四等奖需分享 5 位好友
+        nextPrizeId: 'prize_4',
         emoji: '🧴',
         badgeBg: '#FDF6E9',
         badgeBorder: '#D4BC94',
-        desc: '致认真生活的你：熬夜或换季后记得敷一片舒缓面膜，2027 记得把更多的爱留给自己~'
+        desc: '致认真生活的你：人人有份的 2027 开运护肤小礼金！分享给 5 位好友即可立升四等奖 10,000₩ 代金券~'
       }
     ];
 
     // 本地防刷存储 Key（支持 localStorage + Cookie 双重锁定）
-    const STORAGE_KEY_RECORD = 'DREVERS_2026_BLINDBOX_LOCKED_V1';
+    const STORAGE_KEY_RECORD = 'DREVERS_2026_VOUCHER_LOCKED_V3';
+
+    // ================= 0. 封面页与手账主视图切换 =================
+    function startMemoryJourney() {
+      document.getElementById('cover-view').classList.add('hidden');
+      document.getElementById('capture-scrapbook').classList.remove('hidden');
+      const bar = document.getElementById('bottom-action-bar');
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('✨ 正在向宇宙申请2027好运…请回答5道灵魂拷问！');
+    }
+
+    function backToCover() {
+      document.getElementById('capture-scrapbook').classList.add('hidden');
+      const bar = document.getElementById('bottom-action-bar');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+      document.getElementById('cover-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     // ================= 1. 初始化 Q3 拍立得默认温馨插画 & 检查历史中奖记录 =================
     function buildPolaroidDefaultSVG() {
@@ -876,7 +1108,7 @@
           <circle cx="155" cy="82" r="28" fill="#FFF7DF" opacity="0.9"/>
           <path d="M0 155 Q70 135 130 152 T240 148 L240 240 L0 240 Z" fill="#167C78" opacity="0.85"/>
           <path d="M0 175 Q90 160 160 178 T240 172 L240 240 L0 240 Z" fill="#0E6E6B"/>
-          <text x="120" y="212" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FDFBF7" text-anchor="middle">2026 · 日落与晚风</text>
+          <text x="120" y="212" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FDFBF7" text-anchor="middle">2026 · 人间值得</text>
         </svg>
       `;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
@@ -902,11 +1134,11 @@
     };
 
     const fragmentNames = {
-      1: '荣誉颁奖星',
-      2: '心动共鸣心',
-      3: '治愈小确幸',
-      4: '熬夜自愈力',
-      5: '爱肤发光瓶'
+      1: '年度颁奖星',
+      2: '灵魂嘴替心',
+      3: '人间小确幸',
+      4: '身体护体贴',
+      5: '电影主题曲'
     };
 
     function answerQuestion(qNum, value, btnEl) {
@@ -942,6 +1174,26 @@
       }
     }
 
+    function handleCustomMovieSong(val) {
+      const trimmed = val.trim();
+      const groupBtns = document.querySelectorAll('.q5-opt');
+      groupBtns.forEach(btn => btn.classList.remove('selected', 'selected-coral'));
+
+      if (trimmed.length > 0) {
+        answers[5] = trimmed;
+        document.getElementById('cassette-reel-left').classList.add('reel-spinning');
+        document.getElementById('cassette-reel-right').classList.add('reel-spinning');
+        document.getElementById('bgm-status-label').innerText = 'CUSTOM ♪';
+        unlockFragment(5);
+      } else {
+        answers[5] = null;
+        document.getElementById('cassette-reel-left').classList.remove('reel-spinning');
+        document.getElementById('cassette-reel-right').classList.remove('reel-spinning');
+        document.getElementById('bgm-status-label').innerText = '选曲播放 ▶';
+        lockFragment(5);
+      }
+    }
+
     function unlockFragment(qNum) {
       const statusEl = document.getElementById(`status-q${qNum}`);
       if (statusEl) {
@@ -949,10 +1201,19 @@
       }
 
       const fragEl = document.getElementById(`frag-${qNum}`);
-      if (fragEl && fragEl.classList.contains('locked')) {
+      const wasLocked = fragEl && fragEl.classList.contains('locked');
+      if (wasLocked) {
         fragEl.classList.remove('locked');
         fragEl.classList.add('unlocked');
-        showToast(`✨ 收集到第 ${qNum} 枚碎片：【${fragmentNames[qNum]}】`);
+      }
+
+      const count = Object.values(answers).filter(Boolean).length;
+      if (wasLocked) {
+        if (count === 5) {
+          showToast('🏆 2026副本已成功通关！正在向宇宙申请2027好运…');
+        } else {
+          showToast(`✨ 收集到第 ${qNum} 枚碎片：【${fragmentNames[qNum]}】`);
+        }
       }
       updateProgress();
     }
@@ -977,12 +1238,12 @@
       const drawBtn = document.getElementById('btn-draw-blindbox');
       const savedRecord = getSavedDrawRecord();
 
-      // 如果该账号已经抽过奖，按钮永久锁定为查看凭证状态
+      // 如果该账号已经抽过奖，按钮永久锁定为查看代金券凭证状态
       if (savedRecord) {
         blindboxGraphic.classList.remove('blindbox-ready');
         drawBtn.classList.remove('bg-[#FCE7C8]', 'bg-[#F39B82]', 'text-white');
         drawBtn.classList.add('bg-[#0E6E6B]', 'text-white');
-        drawBtn.innerText = '🎟️ 查看我的中奖凭证 >';
+        drawBtn.innerText = '🎟️ 查看我的代金券凭证 >';
         return;
       }
 
@@ -990,7 +1251,7 @@
         blindboxGraphic.classList.add('blindbox-ready');
         drawBtn.classList.remove('bg-[#FCE7C8]');
         drawBtn.classList.add('bg-[#F39B82]', 'text-white');
-        drawBtn.innerText = '🎁 立即抽取专属变美盲盒 >';
+        drawBtn.innerText = '🎁 立即抽变美代金券盲盒 >';
       } else {
         blindboxGraphic.classList.remove('blindbox-ready');
         drawBtn.classList.add('bg-[#FCE7C8]');
@@ -1060,55 +1321,37 @@
 
     // ================= 5. 一键体验快捷答题 =================
     function quickFillAll() {
-      const q1Btn = document.querySelectorAll('.q1-opt')[2];
-      const q2Btn = document.querySelectorAll('.q2-opt')[2];
-      const q3Btn = document.querySelectorAll('.q3-opt')[1];
-      const q4Btn = document.querySelectorAll('.q4-opt')[0];
-      const q5Btn = document.querySelectorAll('.q5-opt')[1];
+      const q1Btn = document.querySelectorAll('.q1-opt')[3];
+      const q2Btn = document.querySelectorAll('.q2-opt')[3];
+      const q3Btn = document.querySelectorAll('.q3-opt')[2];
+      const q4Btn = document.querySelectorAll('.q4-opt')[3];
+      const q5Btn = document.querySelectorAll('.q5-opt')[3];
 
-      answerQuestion(1, '努力爱自己奖', q1Btn);
-      answerQuestion(2, '“开心最重要，爱自己”', q2Btn);
-      answerQuestion(3, '皮肤透亮素颜发光的早晨', q3Btn);
-      answerQuestion(4, '“谢谢你终于舍得敷面膜了！”', q4Btn);
-      selectBGM('温柔治愈单曲循环', 1, q5Btn);
-
-      showToast('🎉 5枚记忆碎片已全部集齐！快去抽盲盒吧~');
+      answerQuestion(1, '人间清醒变美奖', q1Btn);
+      answerQuestion(2, '“买都买了，开心最重要。”', q2Btn);
+      answerQuestion(3, '某天照镜子发现自己还挺好看的', q3Btn);
+      answerQuestion(4, '身体：“今年辛苦啦，明年对我好一点。”', q4Btn);
+      selectBGM('《人生没有标准答案，开心就好》', 1, q5Btn);
     }
 
     // ================= 6. 加权随机抽奖 & 每账号限抽一次双重锁定系统 =================
 
-    /**
-     * 按 PRIZE_CONFIG 权重进行加权随机抽取（保证 100% 必中）
-     */
-    function rollWeightedPrize() {
-      const totalWeight = PRIZE_CONFIG.reduce((sum, item) => sum + Number(item.weight || 0), 0);
-      let randomPoint = Math.random() * totalWeight;
-      for (const item of PRIZE_CONFIG) {
-        if (randomPoint < item.weight) {
-          return item;
-        }
-        randomPoint -= item.weight;
+    function getSavedDrawRecord() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_RECORD);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+
+      // 回退检测 Cookie
+      const match = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY_RECORD + '=([^;]*)'));
+      if (match) {
+        try {
+          return JSON.parse(decodeURIComponent(match[1]));
+        } catch (e) {}
       }
-      // 兜底返回五等奖
-      return PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
+      return null;
     }
 
-    /**
-     * 生成唯一防伪核销码（格式：DE2026-XXXX）
-     */
-    function generateVerifyCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let suffix = '';
-      for (let i = 0; i < 6; i++) {
-        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return `DE2026-${suffix}`;
-    }
-
-    /**
-     * 双重持久化写入（localStorage + Cookie），防止刷新或清理单一缓存重复抽奖
-     * 注：若后续接入微信服务号网页授权（OAuth2.0），可在此处同步传入 openid 请求后端校验接口
-     */
     function saveDrawRecord(record) {
       const serialized = JSON.stringify(record);
       try {
@@ -1116,84 +1359,47 @@
       } catch (e) {}
       try {
         const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
-        document.cookie = `${STORAGE_KEY_RECORD}=${encodeURIComponent(serialized)}; expires=${expires}; path=/; SameSite=Lax`;
+        document.cookie = `${STORAGE_KEY_RECORD}=${encodeURIComponent(serialized)}; expires=${expires}; path=/`;
       } catch (e) {}
     }
 
-    /**
-     * 读取当前账号/设备的中奖锁定记录
-     */
-    function getSavedDrawRecord() {
-      try {
-        const lsData = localStorage.getItem(STORAGE_KEY_RECORD);
-        if (lsData) return JSON.parse(lsData);
-      } catch (e) {}
+    function generateVerifyCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'DE2026-';
+      for (let i = 0; i < 4; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
 
-      try {
-        const match = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY_RECORD + '=([^;]*)'));
-        if (match && match[1]) {
-          return JSON.parse(decodeURIComponent(match[1]));
+    function pickWeightedPrize() {
+      const totalWeight = PRIZE_CONFIG.reduce((sum, item) => sum + item.weight, 0);
+      const rand = Math.random() * totalWeight;
+      let cumulative = 0;
+      for (const item of PRIZE_CONFIG) {
+        cumulative += item.weight;
+        if (rand < cumulative) {
+          return item;
         }
-      } catch (e) {}
-
-      return null;
+      }
+      return PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
     }
 
-    /**
-     * 将中奖信息同步渲染到弹窗与手账主页面盲盒区域
-     */
-    function applyLockedPrizeToUI(record) {
-      const prizeMeta = PRIZE_CONFIG.find(p => p.id === record.prizeId) || PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
-
-      // 1. 填充弹窗信息
-      document.getElementById('prize-emoji').innerText = prizeMeta.emoji;
-      document.getElementById('prize-rank-tag').innerText = `${prizeMeta.rank} · ${prizeMeta.tierTag}`;
-      document.getElementById('prize-title').innerText = prizeMeta.name;
-      document.getElementById('prize-desc').innerText = prizeMeta.desc;
-      document.getElementById('prize-perk').innerText = `${prizeMeta.rank}：${prizeMeta.name}`;
-      document.getElementById('prize-verify-code').innerText = record.verifyCode;
-      document.getElementById('prize-draw-time').innerText = `抽中时间：${record.drawnAt} · 每人限抽1次`;
-
-      // 2. 同步印在手账主画面右下角盲盒卡片上（生成的长图也会包含此凭证）
-      const badge = document.getElementById('blindbox-result-badge');
-      badge.style.backgroundColor = prizeMeta.badgeBg;
-      badge.style.borderColor = prizeMeta.badgeBorder;
-      document.getElementById('badge-rank-line').innerText = `已锁定 · ${prizeMeta.rank}`;
-      document.getElementById('badge-prize-name').innerText = `${prizeMeta.emoji} ${prizeMeta.name}`;
-      document.getElementById('badge-code-line').innerText = `NO.${record.verifyCode}`;
-      badge.classList.remove('hidden');
-
-      updateProgress();
-    }
-
-    /**
-     * 点击盲盒按钮主入口（严格执行每账号限抽1次）
-     */
     function handleDrawBlindBox() {
-      // 优先检查是否已经抽过奖：若已抽过，直接展示已锁定的中奖凭证，绝不重新随机
-      const existingRecord = getSavedDrawRecord();
-      if (existingRecord) {
-        applyLockedPrizeToUI(existingRecord);
+      const existing = getSavedDrawRecord();
+      if (existing) {
+        applyLockedPrizeToUI(existing);
         openModal('blindbox-modal');
-        showToast('每人限抽1次，已为你打开专属中奖凭证 🎟️');
         return;
       }
 
-      // 校验是否集齐 5 枚记忆碎片
       const count = Object.values(answers).filter(Boolean).length;
       if (count < 5) {
-        showToast(`还差 ${5 - count} 道灵魂拷问未回答哦，集齐碎片即可开盒~`);
-        for (let i = 1; i <= 5; i++) {
-          if (!answers[i]) {
-            document.getElementById(`card-q${i}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
-            break;
-          }
-        }
+        showToast(`还差 ${5 - count} 枚记忆碎片哦，先完成全部 5 道灵魂拷问吧~`);
         return;
       }
 
-      // 执行唯一一次加权抽奖并立即持久化锁死
-      const wonPrize = rollWeightedPrize();
+      const wonPrize = pickWeightedPrize();
       const now = new Date();
       const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
@@ -1201,6 +1407,9 @@
         prizeId: wonPrize.id,
         rank: wonPrize.rank,
         name: wonPrize.name,
+        stageShares: 0,
+        totalShares: 0,
+        upgradedCount: 0,
         verifyCode: generateVerifyCode(),
         drawnAt: timeStr
       };
@@ -1208,6 +1417,7 @@
       saveDrawRecord(newRecord);
       applyLockedPrizeToUI(newRecord);
       openModal('blindbox-modal');
+      showToast(`🎉 恭喜开启盲盒！获得【${wonPrize.rank} · ${wonPrize.voucherAmount} 代金券】`);
     }
 
     function confirmBlindBoxToScrapbook() {
@@ -1215,43 +1425,152 @@
       generateScrapbookPoster();
     }
 
-    // 隐蔽的运营测试重置暗门（连续点击右上角 Dr.Evers 圆形徽章 5 次可清除本地抽奖锁定）
-    let adminTapCount = 0;
-    let adminTapTimer = null;
+    // 运营人员连续快速点击右上角 DE Logo 5 次可重置当前设备抽奖记录（方便测试）
+    let secretTapCount = 0;
+    let secretTapTimer = null;
     function handleAdminSecretReset() {
-      adminTapCount++;
-      clearTimeout(adminTapTimer);
-      adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1800);
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
 
-      if (adminTapCount >= 5) {
-        adminTapCount = 0;
-        localStorage.removeItem(STORAGE_KEY_RECORD);
-        document.cookie = `${STORAGE_KEY_RECORD}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        try {
+          localStorage.removeItem(STORAGE_KEY_RECORD);
+          document.cookie = `${STORAGE_KEY_RECORD}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+        } catch (e) {}
         document.getElementById('blindbox-result-badge').classList.add('hidden');
         updateProgress();
-        showToast('🛠️ [运营测试模式] 已重置当前设备盲盒抽奖资格');
+        showToast('🔧 测试模式：当前设备盲盒抽奖锁定已重置');
+      }
+    }
+
+    /**
+     * 将中奖代金券信息及当前分享升级进度同步渲染到弹窗与手账主页面盲盒区域
+     */
+    function applyLockedPrizeToUI(record) {
+      const prizeMeta = PRIZE_CONFIG.find(p => p.id === record.prizeId) || PRIZE_CONFIG[PRIZE_CONFIG.length - 1];
+      const stageShares = Number(record.stageShares || 0);
+
+      // 1. 填充弹窗基本信息（绝不展示任何中奖概率）
+      document.getElementById('prize-emoji').innerText = prizeMeta.emoji;
+      document.getElementById('prize-rank-tag').innerText = `${prizeMeta.rank} · ${prizeMeta.tierTag}`;
+      document.getElementById('prize-title').innerText = prizeMeta.name;
+      document.getElementById('prize-min-spend-pill').innerText = `使用门槛：${prizeMeta.minSpendText}`;
+      document.getElementById('prize-desc').innerText = prizeMeta.desc;
+      document.getElementById('prize-perk').innerText = `${prizeMeta.voucherAmount} 代金券（满 ${prizeMeta.minSpend} 可用）`;
+      document.getElementById('prize-verify-code').innerText = record.verifyCode;
+      document.getElementById('prize-draw-time').innerText = `领取时间：${record.drawnAt} · 每人限抽1次`;
+
+      // 2. 渲染「分享好友阶梯升级」模块状态
+      const progressBadge = document.getElementById('upgrade-progress-badge');
+      const ruleDesc = document.getElementById('upgrade-rule-desc');
+      const progressBar = document.getElementById('upgrade-progress-bar');
+      const shareBtn = document.getElementById('btn-share-upgrade');
+
+      if (prizeMeta.level === 1) {
+        // 抽中一等奖
+        progressBadge.innerText = '已达最高殿堂';
+        ruleDesc.innerHTML = `👑 恭喜直接抽中 <b>一等奖 60,000₩</b> 至尊礼遇，已为全网最高档位！`;
+        progressBar.style.width = '100%';
+        shareBtn.innerText = '已享最高礼遇';
+        shareBtn.disabled = true;
+        shareBtn.classList.add('opacity-60');
+      } else if (prizeMeta.level === 2 || !prizeMeta.nextPrizeId) {
+        // 达到二等奖（分享升级封顶，无法升至一等奖）
+        progressBadge.innerText = '分享升级已封顶';
+        ruleDesc.innerHTML = `💎 当前已达分享升级最高礼遇 <b>二等奖 (30,000₩)</b>！<span class="text-[#9C3E25]">注：一等奖 60,000₩ 优惠极高，无法通过分享好友升级获得。</span>`;
+        progressBar.style.width = '100%';
+        shareBtn.innerText = '已达升级上限';
+        shareBtn.disabled = true;
+        shareBtn.classList.add('opacity-60');
+      } else {
+        // 五等奖(需5人) / 四等奖(需8人) / 三等奖(需12人)
+        const nextPrize = PRIZE_CONFIG.find(p => p.id === prizeMeta.nextPrizeId);
+        const need = prizeMeta.shareNeedForNext;
+        const remain = Math.max(0, need - stageShares);
+        const pct = Math.min(100, Math.round((stageShares / need) * 100));
+
+        progressBadge.innerText = `本阶进度 ${stageShares} / ${need} 人`;
+        ruleDesc.innerHTML = `再成功分享给 <b>${remain}</b> 位好友，即可从 <b>${prizeMeta.rank} (${prizeMeta.voucherAmount})</b> 升级为 <b>${nextPrize.rank} (${nextPrize.voucherAmount})</b>！`;
+        progressBar.style.width = `${pct}%`;
+        shareBtn.innerText = '📤 分享好友+1';
+        shareBtn.disabled = false;
+        shareBtn.classList.remove('opacity-60');
+      }
+
+      // 3. 同步印在手账主画面右下角盲盒卡片上（生成的长图也会包含最新升级后的代金券与门槛）
+      const badge = document.getElementById('blindbox-result-badge');
+      badge.style.backgroundColor = prizeMeta.badgeBg;
+      badge.style.borderColor = prizeMeta.badgeBorder;
+      document.getElementById('badge-rank-line').innerText = `${record.upgradedCount ? '已升级 · ' : '已锁定 · '}${prizeMeta.rank}`;
+      document.getElementById('badge-prize-name').innerText = `${prizeMeta.emoji} ${prizeMeta.voucherAmount} 代金券`;
+      document.getElementById('badge-min-spend').innerText = `满 ${prizeMeta.minSpend} 可用`;
+      document.getElementById('badge-code-line').innerText = `NO.${record.verifyCode}`;
+      badge.classList.remove('hidden');
+
+      updateProgress();
+    }
+
+    /**
+     * 分享好友助力升级代金券逻辑（5->4需5人，4->3需8人，3->2需12人，2等封顶不升1等）
+     */
+    function triggerShareForUpgrade() {
+      const record = getSavedDrawRecord();
+      if (!record) return;
+
+      const currentPrize = PRIZE_CONFIG.find(p => p.id === record.prizeId);
+      if (!currentPrize || !currentPrize.nextPrizeId || currentPrize.level <= 2) {
+        showToast('二等奖已是分享升级最高等级，一等奖无法通过分享升级哦~');
+        return;
+      }
+
+      // 弹出微信右上角分享引导，并记录本次分享助力（实际接入微信 JSSDK 时可绑定 onMenuShareAppMessage 回调）
+      openShareGuide();
+
+      record.stageShares = Number(record.stageShares || 0) + 1;
+      record.totalShares = Number(record.totalShares || 0) + 1;
+
+      if (record.stageShares >= currentPrize.shareNeedForNext) {
+        const nextPrize = PRIZE_CONFIG.find(p => p.id === currentPrize.nextPrizeId);
+        record.prizeId = nextPrize.id;
+        record.rank = nextPrize.rank;
+        record.name = nextPrize.name;
+        record.stageShares = 0; // 进入下一阶重新累计所需好友数（5 -> 8 -> 12）
+        record.upgradedCount = Number(record.upgradedCount || 0) + 1;
+        record.verifyCode = generateVerifyCode(); // 升级后刷新对应等级的专属核销码
+        saveDrawRecord(record);
+        applyLockedPrizeToUI(record);
+        showToast(`🎉 恭喜升级成功！已解锁【${nextPrize.rank} · ${nextPrize.voucherAmount} 代金券】！`);
+      } else {
+        const left = currentPrize.shareNeedForNext - record.stageShares;
+        saveDrawRecord(record);
+        applyLockedPrizeToUI(record);
+        showToast(`✨ 分享成功！再邀请 ${left} 位好友即可升级代金券~`);
       }
     }
 
     // ================= 7. 生成微信分享长图海报（html2canvas） =================
     async function generateScrapbookPoster() {
       if (document.activeElement) document.activeElement.blur();
-      showToast('🎨 正在冲印你的2026灵魂拷问手账...');
+      showToast('✨ 正在封存你的高光时刻……');
 
       try {
-        await new Promise(r => setTimeout(r, 150));
-        const target = document.getElementById('capture-scrapbook');
-        const canvas = await html2canvas(target, {
-          scale: 2.2,
+        const targetEl = document.getElementById('capture-scrapbook');
+        const canvas = await html2canvas(targetEl, {
+          scale: 2,
           useCORS: true,
           backgroundColor: '#0E6E6B',
           logging: false
         });
-        document.getElementById('poster-result-img').src = canvas.toDataURL('image/png', 0.95);
+        const dataUrl = canvas.toDataURL('image/png');
+        document.getElementById('poster-result-img').src = dataUrl;
         openModal('poster-modal');
       } catch (err) {
         console.error(err);
-        showToast('生成遇到小波动，请再试一次哦');
+        showToast('海报生成失败，请直接手机截屏保存哦~');
       }
     }
 
@@ -1289,3 +1608,6 @@
   </script>
 </body>
 </html>
+```
+
+I have resolved the syntax errors and restored the missing view switching, blind box weighted draw, storage persistence, and poster export functions in `index.html`. You can now test the cover view, question selection, custom inputs, blind box draw, and friend-share voucher upgrades smoothly.
